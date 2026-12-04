@@ -6,17 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+
     public function up(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
-            $table->text('additional_info')->nullable()->after('delivery_address');
-        });
+        if (!Schema::hasColumn('orders', 'additional_info')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->text('additional_info')->nullable();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
-            $table->dropColumn('additional_info');
-        });
+        if (Schema::hasColumn('orders', 'additional_info')) {
+            Schema::table('orders', function (Blueprint $table) {
+                $table->dropColumn('additional_info');
+            });
+        }
     }
+
 };

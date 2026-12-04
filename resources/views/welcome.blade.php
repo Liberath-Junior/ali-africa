@@ -1,22 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Ali Africa — Discover Exceptional Bottles</title>
 
-    <title>Ali Africa — Quality Products, Made Simple</title>
+    <meta name="description" content="Explore the Ali Africa collection of spirits, wines, champagne, beer and more.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
-
-        /* =========================================================
-           RESET
-        ========================================================= */
+        :root {
+            --ink: #24211f;
+            --muted: #77716c;
+            --paper: #f3f0e9;
+            --white: #fffefa;
+            --line: #e4ded5;
+            --wine: #642b35;
+            --wine-dark: #411b24;
+            --amber: #b47b3c;
+            --soft-wine: #eee4e2;
+        }
 
         * {
             box-sizing: border-box;
@@ -29,1202 +39,1331 @@
         }
 
         body {
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
-
-            background: #f7f8f6;
-            color: #17201a;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
             line-height: 1.5;
         }
 
         a {
+            color: inherit;
             text-decoration: none;
         }
 
+        button {
+            font: inherit;
+        }
 
-        /* =========================================================
-           HEADER
-        ========================================================= */
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* ANNOUNCEMENT */
+
+        .announcement {
+            min-height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 15px;
+            background: var(--wine-dark);
+            color: #f7eee8;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
 
         .header {
             position: sticky;
             top: 0;
-            z-index: 1000;
-
-            background: rgba(255, 255, 255, 0.95);
-
-            backdrop-filter: blur(12px);
-
-            border-bottom: 1px solid #e7ebe8;
+            z-index: 100;
+            background: rgba(243, 240, 233, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
         }
 
-        .header-container {
-            max-width: 1200px;
-
+        .header-inner {
+            max-width: 1440px;
+            min-height: 83px;
             margin: auto;
-
-            padding: 17px 25px;
-
-            display: flex;
+            padding: 0 5.5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
             align-items: center;
-            justify-content: space-between;
-
-            gap: 30px;
         }
 
-        .logo {
+        .brand {
+            width: fit-content;
             display: flex;
-            align-items: center;
-
-            color: #17201a;
-
-            font-size: 25px;
-            font-weight: 800;
-
-            letter-spacing: -0.5px;
+            flex-direction: column;
+            line-height: 1;
         }
 
-        .logo-mark {
-            width: 38px;
-            height: 38px;
-
-            margin-right: 10px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: #198754;
-
-            color: white;
-
-            border-radius: 11px;
-
-            font-size: 17px;
-            font-weight: 800;
+        .brand-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 31px;
+            letter-spacing: -.7px;
         }
 
-        .logo span {
-            color: #198754;
+        .brand-caption {
+            margin-top: 5px;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--wine);
         }
 
         .navigation {
             display: flex;
+            justify-content: center;
             align-items: center;
-
-            gap: 25px;
+            gap: 34px;
         }
 
-        .nav-link {
-            color: #4b5563;
-
-            font-size: 15px;
+        .navigation a {
+            color: #514a45;
+            font-size: 12px;
             font-weight: 600;
-
-            transition: color 0.2s ease;
+            transition: color .2s ease;
         }
 
-        .nav-link:hover {
-            color: #198754;
+        .navigation a:hover {
+            color: var(--wine);
         }
 
-        .cart-button {
+        .header-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .cart-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-
-            padding: 10px 17px;
-
-            background: #198754;
-            color: white;
-
-            border-radius: 9px;
-
-            font-size: 14px;
+            gap: 11px;
+            padding: 12px 17px;
+            border: 1px solid #cfc5ba;
+            color: var(--ink);
+            font-size: 11px;
             font-weight: 700;
-
-            transition:
-                transform 0.2s ease,
-                background 0.2s ease;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            transition: background .2s, color .2s;
         }
 
-        .cart-button:hover {
-            background: #157347;
-            transform: translateY(-1px);
+        .cart-link:hover {
+            background: var(--wine);
+            border-color: var(--wine);
+            color: white;
         }
 
+        .cart-symbol {
+            font-size: 16px;
+        }
 
-        /* =========================================================
-           HERO
-        ========================================================= */
+        /* HERO */
 
         .hero {
-            max-width: 1200px;
-
-            margin: 35px auto 70px;
-
-            padding: 75px 60px;
-
-            position: relative;
-            overflow: hidden;
-
-            border-radius: 28px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #102d1e 0%,
-                    #176b42 55%,
-                    #198754 100%
-                );
-
-            color: white;
-        }
-
-        .hero::before {
-            content: "";
-
-            position: absolute;
-
-            width: 350px;
-            height: 350px;
-
-            right: -120px;
-            top: -150px;
-
-            border: 70px solid rgba(255, 255, 255, 0.06);
-
-            border-radius: 50%;
-        }
-
-        .hero::after {
-            content: "";
-
-            position: absolute;
-
-            width: 220px;
-            height: 220px;
-
-            right: 80px;
-            bottom: -150px;
-
-            background: rgba(255, 255, 255, 0.05);
-
-            border-radius: 50%;
-        }
-
-        .hero-content {
-            max-width: 680px;
-
-            position: relative;
-
-            z-index: 2;
-        }
-
-        .hero-label {
-            display: inline-block;
-
-            margin-bottom: 18px;
-
-            padding: 7px 12px;
-
-            background: rgba(255, 255, 255, 0.12);
-
-            border: 1px solid rgba(255, 255, 255, 0.15);
-
-            border-radius: 100px;
-
-            color: #d9f5e5;
-
-            font-size: 12px;
-            font-weight: 700;
-
-            letter-spacing: 1.5px;
-        }
-
-        .hero h1 {
-            margin-bottom: 20px;
-
-            font-size: clamp(40px, 6vw, 64px);
-
-            line-height: 1.05;
-
-            letter-spacing: -2px;
-        }
-
-        .hero h1 span {
-            color: #b9f2ce;
-        }
-
-        .hero-description {
-            max-width: 580px;
-
-            margin-bottom: 32px;
-
-            color: #dceee3;
-
-            font-size: 18px;
-
-            line-height: 1.7;
-        }
-
-        .hero-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-
-            padding: 14px 21px;
-
-            background: white;
-
-            color: #176b42;
-
-            border-radius: 10px;
-
-            font-weight: 700;
-
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
-        }
-
-        .hero-button:hover {
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 8px 20px rgba(0, 0, 0, 0.18);
-        }
-
-
-        /* =========================================================
-           MAIN CONTAINER
-        ========================================================= */
-
-        .container {
-            max-width: 1200px;
-
+            max-width: 1440px;
             margin: auto;
-
-            padding: 0 25px 70px;
+            padding: 36px 5.5% 68px;
         }
 
+        .hero-frame {
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: .86fr 1.14fr;
+            background: var(--wine-dark);
+            overflow: hidden;
+        }
 
-        /* =========================================================
-           SECTION HEADERS
-        ========================================================= */
-
-        .section-header {
+        .hero-copy {
+            position: relative;
+            z-index: 2;
             display: flex;
-
-            align-items: flex-end;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            margin-bottom: 22px;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 65px 9%;
+            color: #fffaf3;
         }
 
-        .section-label {
-            margin-bottom: 6px;
-
-            color: #198754;
-
-            font-size: 12px;
-            font-weight: 800;
-
-            letter-spacing: 1.2px;
-
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 27px;
+            color: #d7bda7;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.4px;
             text-transform: uppercase;
         }
 
-        .section-header h2 {
-            color: #17201a;
-
-            font-size: 30px;
-
-            letter-spacing: -0.7px;
+        .eyebrow::before {
+            content: "";
+            width: 30px;
+            height: 1px;
+            background: var(--amber);
         }
 
-        .section-description {
-            color: #737c76;
-
-            font-size: 14px;
+        .hero h1 {
+            max-width: 490px;
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(55px, 6.2vw, 91px);
+            font-weight: 400;
+            line-height: .96;
+            letter-spacing: -1.5px;
         }
 
+        .hero h1 em {
+            color: #d6ad7e;
+            font-weight: 400;
+        }
 
-        /* =========================================================
-           CATEGORIES
-        ========================================================= */
+        .hero-description {
+            max-width: 365px;
+            margin-top: 26px;
+            color: #d9c9c1;
+            font-size: 13px;
+            line-height: 1.9;
+        }
 
-        .categories-wrapper {
-            margin-bottom: 70px;
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 28px;
+            margin-top: 37px;
+            padding: 15px 19px;
+            background: #e8d9c7;
+            color: var(--wine-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            transition: background .2s, transform .2s;
+        }
+
+        .hero-link:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-link span {
+            font-size: 17px;
+        }
+
+        .hero-visual {
+            min-height: 590px;
+            position: relative;
+            background:
+                linear-gradient(90deg, rgba(34, 15, 19, .1), transparent),
+                url('storage/images/editorial/hero-spirits.jpg') center center / cover no-repeat;
+        }
+
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(24, 13, 14, .32), transparent 55%);
+        }
+
+        .hero-image-caption {
+            position: absolute;
+            z-index: 2;
+            right: 28px;
+            bottom: 25px;
+            color: white;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* INTRO STRIP */
+
+        .intro-strip {
+            max-width: 1440px;
+            margin: auto;
+            padding: 0 5.5%;
+        }
+
+        .intro-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .intro-note {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .intro-note strong {
+            color: var(--wine);
+            font-weight: 700;
+        }
+
+        .intro-side {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* PAGE CONTENT */
+
+        .content {
+            max-width: 1440px;
+            margin: auto;
+            padding: 90px 5.5%;
+        }
+
+        .section-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-kicker {
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-number {
+            color: #a49b91;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 25px;
+            margin-bottom: 34px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(37px, 4vw, 54px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .section-heading p {
+            max-width: 300px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* CATEGORY LINKS */
+
+        .categories-section {
+            padding-bottom: 85px;
+            border-bottom: 1px solid var(--line);
         }
 
         .categories {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid #d9d1c7;
+        }
+
+        .category-item {
+            min-height: 83px;
             display: flex;
-
-            gap: 12px;
-
-            overflow-x: auto;
-
-            padding: 5px 2px 12px;
-
-            scrollbar-width: thin;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 20px 18px 20px 0;
+            border-bottom: 1px solid #d9d1c7;
+            transition: color .2s, padding .2s;
         }
 
-        .category {
-            flex: 0 0 auto;
-
-            padding: 12px 19px;
-
-            background: white;
-
-            color: #3d4741;
-
-            border: 1px solid #e1e7e3;
-
-            border-radius: 100px;
-
-            font-size: 14px;
-            font-weight: 600;
-
-            transition:
-                background 0.2s ease,
-                color 0.2s ease,
-                border-color 0.2s ease,
-                transform 0.2s ease;
+        .category-item:not(:nth-child(3n)) {
+            margin-right: 25px;
         }
 
-        .category:hover {
-            background: #198754;
-
-            color: white;
-
-            border-color: #198754;
-
-            transform: translateY(-1px);
+        .category-item:hover {
+            padding-left: 9px;
+            color: var(--wine);
         }
 
+        .category-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 24px;
+        }
 
-        /* =========================================================
-           PRODUCTS
-        ========================================================= */
+        .category-arrow {
+            color: #a49b91;
+            font-size: 18px;
+        }
+
+        /* PRODUCTS */
 
         .products-section {
+            padding-top: 85px;
             scroll-margin-top: 100px;
         }
 
         .products {
             display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
-            gap: 22px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 23px;
         }
 
         .product {
-            overflow: hidden;
-
-            background: white;
-
-            border: 1px solid #e4e9e5;
-
-            border-radius: 16px;
-
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
+            min-width: 0;
+            background: var(--white);
+            border: 1px solid #e9e3db;
+            transition: transform .25s ease, box-shadow .25s ease;
         }
 
         .product:hover {
             transform: translateY(-5px);
-
-            box-shadow:
-                0 15px 35px rgba(25, 135, 84, 0.10);
+            box-shadow: 0 16px 35px rgba(53, 37, 29, .09);
         }
 
-        .product-image-wrapper {
+        .product-image {
             position: relative;
-
-            height: 245px;
-
-            padding: 15px;
-
-            background: #f8faf8;
-
-            border-bottom: 1px solid #edf0ed;
+            height: 280px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ebe7df;
+            overflow: hidden;
         }
 
-        .product img {
+        .product-image img {
             width: 100%;
             height: 100%;
-
             object-fit: contain;
-
-            display: block;
+            mix-blend-mode: multiply;
+            transition: transform .35s ease;
         }
 
-        .availability-badge {
+        .product:hover .product-image img {
+            transform: scale(1.045);
+        }
+
+        .availability {
             position: absolute;
-
-            top: 14px;
-            left: 14px;
-
+            top: 13px;
+            left: 13px;
             padding: 6px 9px;
-
-            border-radius: 100px;
-
-            font-size: 11px;
+            background: rgba(255, 254, 250, .92);
+            color: #51483f;
+            font-size: 9px;
             font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
         }
 
-        .available {
-            background: #e2f5e9;
-            color: #157347;
-        }
-
-        .unavailable {
-            background: #f1f3f2;
-            color: #7a827d;
+        .availability.unavailable {
+            background: #dedbd6;
+            color: #77716c;
         }
 
         .product-content {
-            padding: 18px;
+            padding: 19px 18px 20px;
         }
 
         .product-category {
-            margin-bottom: 6px;
-
-            color: #198754;
-
-            font-size: 11px;
-
+            margin-bottom: 8px;
+            color: var(--wine);
+            font-size: 9px;
             font-weight: 700;
-
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-
-            letter-spacing: 0.7px;
         }
 
-        .product h3 {
-            margin-bottom: 7px;
-
-            font-size: 17px;
-
-            line-height: 1.3;
+        .product-title {
+            min-height: 43px;
+            margin-bottom: 8px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 1.1;
         }
 
-        .product h3 a {
-            color: #17201a;
-
-            transition: color 0.2s ease;
-        }
-
-        .product h3 a:hover {
-            color: #198754;
+        .product-title a:hover {
+            color: var(--wine);
         }
 
         .product-description {
-            height: 44px;
-
-            margin-bottom: 13px;
-
+            min-height: 39px;
+            margin-bottom: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
-
-            color: #747d77;
-
-            font-size: 13px;
-
-            line-height: 1.6;
         }
 
         .product-meta {
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
-
             gap: 10px;
-
-            margin-bottom: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #eee9e2;
         }
 
         .price {
-            color: #17201a;
-
-            font-size: 17px;
-
-            font-weight: 800;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
         }
 
         .size {
-            color: #7b847e;
-
-            font-size: 12px;
+            color: var(--muted);
+            font-size: 10px;
         }
 
         .product-actions {
             display: flex;
-
+            align-items: stretch;
             gap: 8px;
+            margin-top: 16px;
+        }
+
+        .view-button,
+        .cart-action {
+            min-height: 39px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 11px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-align: center;
+            text-transform: uppercase;
         }
 
         .view-button {
             flex: 1;
+            border: 1px solid #d9d0c6;
+            color: var(--ink);
+            transition: background .2s, border-color .2s;
+        }
 
-            padding: 10px;
-
-            text-align: center;
-
-            color: #198754;
-
-            background: #edf8f1;
-
-            border-radius: 8px;
-
-            font-size: 13px;
-
-            font-weight: 700;
+        .view-button:hover {
+            background: var(--paper);
+            border-color: var(--wine);
         }
 
         .cart-action {
             flex: 1;
-
-            padding: 10px;
-
-            border: none;
-
-            background: #198754;
-
+            width: 100%;
+            border: 1px solid var(--wine);
+            background: var(--wine);
             color: white;
-
-            border-radius: 8px;
-
-            font-family: inherit;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
             cursor: pointer;
-
-            transition: background 0.2s ease;
+            transition: background .2s;
         }
 
         .cart-action:hover {
-            background: #157347;
+            background: var(--wine-dark);
         }
 
         .cart-action:disabled {
-            background: #d9ddda;
-
-            color: #858b87;
-
+            border-color: #d8d3cc;
+            background: #e4e0da;
+            color: #88817a;
             cursor: not-allowed;
         }
 
-
-        /* =========================================================
-           EMPTY STATE
-        ========================================================= */
-
         .empty-products {
-            padding: 60px 20px;
-
-            background: white;
-
-            border: 1px solid #e4e9e5;
-
-            border-radius: 16px;
-
+            padding: 75px 20px;
+            border: 1px solid var(--line);
+            background: var(--white);
             text-align: center;
         }
 
         .empty-products h3 {
-            margin-bottom: 8px;
-
-            font-size: 20px;
+            margin-bottom: 10px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            font-weight: 400;
         }
 
         .empty-products p {
-            color: #737c76;
-
-            font-size: 14px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
+        /* EDITORIAL FEATURE */
 
-        /* =========================================================
-           FOOTER
-        ========================================================= */
+        .editorial-section {
+            padding: 0 5.5% 100px;
+            max-width: 1440px;
+            margin: auto;
+        }
+
+        .editorial-frame {
+            min-height: 430px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            background: #e7dfd3;
+        }
+
+        .editorial-image {
+            min-height: 430px;
+            background:
+                url('storage/images/editorial/wine-feature.jpg')
+                center center / cover no-repeat;
+        }
+
+        .editorial-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 55px 12%;
+        }
+
+        .editorial-copy .section-kicker {
+            margin-bottom: 24px;
+        }
+
+        .editorial-copy h2 {
+            max-width: 390px;
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(40px, 4.4vw, 61px);
+            font-weight: 400;
+            line-height: .99;
+        }
+
+        .editorial-copy p {
+            max-width: 350px;
+            margin-top: 21px;
+            color: #655d54;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .editorial-link {
+            display: inline-block;
+            margin-top: 28px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--wine);
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* DETAIL STRIP */
+
+        .detail-strip {
+            max-width: 1440px;
+            margin: auto;
+            padding: 0 5.5% 85px;
+        }
+
+        .detail-inner {
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 38px 7%;
+            background:
+                linear-gradient(90deg, rgba(39, 23, 24, .94), rgba(39, 23, 24, .52)),
+                url('storage/images/editorial/bottle-detail.jpg') center 48% / cover no-repeat;
+            color: white;
+        }
+
+        .detail-inner h2 {
+            max-width: 600px;
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(35px, 4.5vw, 57px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .detail-inner p {
+            max-width: 240px;
+            color: #e2d5cb;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
 
         .footer {
-            background: #102d1e;
-
-            color: #dce9e0;
-
-            margin-top: 30px;
+            background: #251d1d;
+            color: #f5eee7;
         }
 
-        .footer-container {
-            max-width: 1200px;
-
+        .footer-inner {
+            max-width: 1440px;
             margin: auto;
+            padding: 55px 5.5% 25px;
+        }
 
-            padding: 40px 25px;
-
+        .footer-main {
             display: flex;
-
-            align-items: center;
-
             justify-content: space-between;
-
             gap: 30px;
+            padding-bottom: 45px;
         }
 
-        .footer-logo {
-            color: white;
-
-            font-size: 20px;
-
-            font-weight: 800;
+        .footer-brand .brand-name {
+            font-size: 37px;
         }
 
-        .footer-logo span {
-            color: #7ee6a5;
+        .footer-brand .brand-caption {
+            color: #c49b82;
         }
 
-        .footer p {
-            color: #a9bcb0;
-
-            font-size: 13px;
+        .footer-description {
+            max-width: 300px;
+            margin-top: 17px;
+            color: #b9aaa1;
+            font-size: 11px;
+            line-height: 1.8;
         }
 
+        .footer-note {
+            color: #b9aaa1;
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: right;
+        }
 
-        /* =========================================================
-           RESPONSIVE — TABLET
-        ========================================================= */
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #4a3d3a;
+            color: #aa9b91;
+            font-size: 10px;
+        }
 
-        @media (max-width: 1000px) {
+        .responsible-note {
+            margin-top: 13px;
+            color: #aa9b91;
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+            .hero-frame {
+                grid-template-columns: .9fr 1.1fr;
+            }
+
+            .hero-copy {
+                padding: 50px 8%;
+            }
+
+            .hero-visual {
+                min-height: 530px;
+            }
 
             .products {
-                grid-template-columns:
-                    repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
-
-            .hero {
-                padding: 60px 45px;
-            }
-
         }
 
+        @media (max-width: 760px) {
+            .announcement {
+                font-size: 8px;
+                letter-spacing: 1.2px;
+            }
 
-        /* =========================================================
-           RESPONSIVE — MOBILE
-        ========================================================= */
+            .header-inner {
+                min-height: 70px;
+                padding: 0 20px;
+                grid-template-columns: 1fr auto;
+            }
 
-        @media (max-width: 700px) {
-
-            .header-container {
-                padding: 14px 18px;
+            .brand-name {
+                font-size: 27px;
             }
 
             .navigation {
-                gap: 12px;
-            }
-
-            .nav-link {
                 display: none;
             }
 
-            .logo {
-                font-size: 21px;
-            }
-
-            .logo-mark {
-                width: 34px;
-                height: 34px;
+            .cart-link {
+                padding: 10px 12px;
+                font-size: 9px;
             }
 
             .hero {
-                margin: 20px 15px 50px;
+                padding: 17px 15px 48px;
+            }
 
-                padding: 45px 25px;
+            .hero-frame {
+                grid-template-columns: 1fr;
+            }
 
-                border-radius: 20px;
+            .hero-copy {
+                min-height: 390px;
+                padding: 45px 30px;
             }
 
             .hero h1 {
-                font-size: 42px;
-
-                letter-spacing: -1.5px;
+                max-width: 420px;
+                font-size: clamp(53px, 12vw, 75px);
             }
 
-            .hero-description {
-                font-size: 16px;
+            .hero-visual {
+                min-height: 340px;
+                background-position: center 42%;
             }
 
-            .container {
-                padding: 0 15px 50px;
+            .intro-strip {
+                padding: 0 20px;
             }
 
-            .section-header {
+            .intro-inner {
                 align-items: flex-start;
-
                 flex-direction: column;
+                gap: 8px;
             }
 
-            .section-header h2 {
-                font-size: 26px;
+            .content {
+                padding: 65px 20px;
             }
 
-            .categories-wrapper {
-                margin-bottom: 50px;
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .section-heading p {
+                max-width: 400px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .category-item:not(:nth-child(3n)) {
+                margin-right: 0;
+            }
+
+            .category-item:nth-child(odd) {
+                margin-right: 15px;
+            }
+
+            .category-name {
+                font-size: 21px;
+            }
+
+            .products-section {
+                padding-top: 65px;
             }
 
             .products {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 13px;
             }
 
-            .product-image-wrapper {
-                height: 180px;
-
-                padding: 10px;
+            .product-image {
+                height: 210px;
+                padding: 12px;
             }
 
             .product-content {
-                padding: 13px;
+                padding: 14px 12px;
             }
 
-            .product h3 {
-                font-size: 15px;
+            .product-title {
+                font-size: 21px;
             }
 
             .product-description {
-                font-size: 12px;
-
-                height: 40px;
+                font-size: 10px;
             }
 
-            .price {
-                font-size: 15px;
-            }
-
-            .size {
-                display: none;
+            .product-meta {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
             }
 
             .product-actions {
                 flex-direction: column;
             }
 
-            .footer-container {
-                flex-direction: column;
-
-                align-items: flex-start;
+            .editorial-section {
+                padding: 0 15px 65px;
             }
 
+            .editorial-frame {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-image {
+                min-height: 300px;
+            }
+
+            .editorial-copy {
+                padding: 40px 28px;
+            }
+
+            .detail-strip {
+                padding: 0 15px 65px;
+            }
+
+            .detail-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 18px;
+                padding: 38px 28px;
+            }
+
+            .footer-inner {
+                padding: 45px 20px 22px;
+            }
+
+            .footer-main {
+                flex-direction: column;
+            }
+
+            .footer-note {
+                text-align: left;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
         }
 
-
-        /* =========================================================
-           VERY SMALL SCREENS
-        ========================================================= */
-
-        @media (max-width: 400px) {
-
+        @media (max-width: 390px) {
             .products {
                 grid-template-columns: 1fr;
             }
 
-            .product-image-wrapper {
-                height: 240px;
+            .product-image {
+                height: 260px;
             }
 
+            .product-meta {
+                align-items: center;
+                flex-direction: row;
+            }
+
+            .product-actions {
+                flex-direction: row;
+            }
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =============================================================
-     HEADER
-============================================================= -->
+<div class="announcement">
+    A considered collection of spirits, wines and exceptional drinks
+</div>
 
 <header class="header">
+    <div class="header-inner">
 
-    <div class="header-container">
-
-        <a
-            href="{{ route('home') }}"
-            class="logo"
-        >
-
-            <div class="logo-mark">
-                AA
-            </div>
-
-            Ali <span>Africa</span>
-
+        <a href="{{ route('home') }}" class="brand">
+            <span class="brand-name">Ali Africa</span>
+            <span class="brand-caption">The Bottle House</span>
         </a>
-
 
         <nav class="navigation">
-
-            <a
-                href="{{ route('home') }}"
-                class="nav-link"
-            >
-                Home
-            </a>
-
-            <a
-                href="#products"
-                class="nav-link"
-            >
-                Products
-            </a>
-
-            <a
-                href="{{ route('cart.index') }}"
-                class="cart-button"
-            >
-                🛒 Cart
-            </a>
-
+            <a href="{{ route('home') }}">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">The Collection</a>
         </nav>
 
-    </div>
+        <div class="header-actions">
+            <a href="{{ route('cart.index') }}" class="cart-link">
+                <span class="cart-symbol">↗</span>
+                Your Cart
+            </a>
+        </div>
 
+    </div>
 </header>
 
+<main>
 
-<!-- =============================================================
-     HERO
-============================================================= -->
+    <!-- HERO -->
 
-<section class="hero">
+    <section class="hero">
 
-    <div class="hero-content">
+        <div class="hero-frame">
 
-        <p class="hero-label">
-            WELCOME TO ALI AFRICA
-        </p>
+            <div class="hero-copy">
 
-        <h1>
-            Quality products,
-            <span>made simple.</span>
-        </h1>
+                <p class="eyebrow">The Ali Africa selection</p>
 
-        <p class="hero-description">
-            Discover quality products at great prices and
-            order conveniently from Ali Africa.
-        </p>
+                <h1>
+                    Discover the
+                    <em>art of a good bottle.</em>
+                </h1>
 
-        <a
-            href="#products"
-            class="hero-button"
-        >
-            Shop Now
-            <span>→</span>
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- =============================================================
-     MAIN CONTENT
-============================================================= -->
-
-<main class="container">
-
-
-    <!-- =========================================================
-         CATEGORIES
-    ========================================================= -->
-
-    <section class="categories-wrapper">
-
-        <div class="section-header">
-
-            <div>
-
-                <p class="section-label">
-                    Explore
+                <p class="hero-description">
+                    Explore a considered selection of spirits,
+                    wines and drinks. Find the bottle for your
+                    next occasion.
                 </p>
 
-                <h2>
-                    Shop by Category
-                </h2>
+                <a href="#products" class="hero-link">
+                    Explore the collection
+                    <span>↗</span>
+                </a>
 
             </div>
 
-            <p class="section-description">
-                Find what you're looking for faster.
-            </p>
-
-        </div>
-
-
-        <div class="categories">
-
-            @foreach ($categories as $category)
-
-                <a
-                    href="{{ route('category', $category) }}"
-                    class="category"
-                >
-                    {{ $category->name }}
-                </a>
-
-            @endforeach
+            <div class="hero-visual">
+                    <span class="hero-image-caption">
+                        A world of exceptional bottles
+                    </span>
+            </div>
 
         </div>
 
     </section>
 
+    <!-- INTRODUCTION -->
 
-    <!-- =========================================================
-         PRODUCTS
-    ========================================================= -->
+    <section class="intro-strip">
 
-    <section
-        class="products-section"
-        id="products"
-    >
+        <div class="intro-inner">
 
-        <div class="section-header">
+            <p class="intro-note">
+                <strong>ALI AFRICA</strong>
+                &nbsp; — &nbsp; A destination for good bottles.
+            </p>
 
-            <div>
-
-                <p class="section-label">
-                    Our Collection
-                </p>
-
-                <h2>
-                    Featured Products
-                </h2>
-
-            </div>
-
-            <p class="section-description">
-                Quality products, ready to order.
+            <p class="intro-side">
+                Discover · Select · Enjoy responsibly
             </p>
 
         </div>
 
+    </section>
 
-        @if ($products->count())
+    <div class="content">
 
-            <div class="products">
+        <!-- CATEGORIES -->
 
-                @foreach ($products as $product)
+        <section class="categories-section" id="categories">
 
-                    <article class="product">
+            <div class="section-topline">
+                <p class="section-kicker">Explore the store</p>
+                <span class="section-number">01 / CATEGORIES</span>
+            </div>
 
+            <div class="section-heading">
 
-                        <!-- PRODUCT IMAGE -->
+                <h2>Find your kind of bottle.</h2>
 
-                        <div class="product-image-wrapper">
+                <p>
+                    Explore the collection by category and
+                    discover something worth bringing home.
+                </p>
 
-                            <img
-                                src="{{ asset('storage/' . $product->image) }}"
-                                alt="{{ $product->name }}"
-                                loading="lazy"
-                            >
+            </div>
 
+            <div class="categories">
 
-                            @if ($product->is_available)
+                @foreach ($categories as $category)
 
-                                <span
-                                    class="availability-badge available"
-                                >
-                                    Available
-                                </span>
+                    <a
+                        href="{{ route('category', $category) }}"
+                        class="category-item"
+                    >
 
-                            @else
+                            <span class="category-name">
+                                {{ $category->name }}
+                            </span>
 
-                                <span
-                                    class="availability-badge unavailable"
-                                >
-                                    Unavailable
-                                </span>
+                        <span class="category-arrow">↗</span>
 
-                            @endif
-
-                        </div>
-
-
-                        <!-- PRODUCT CONTENT -->
-
-                        <div class="product-content">
-
-                            <p class="product-category">
-                                {{ $product->category->name }}
-                            </p>
-
-
-                            <h3>
-
-                                <a
-                                    href="{{ route('product.show', $product) }}"
-                                >
-                                    {{ $product->name }}
-                                </a>
-
-                            </h3>
-
-
-                            <p class="product-description">
-
-                                {{ $product->description }}
-
-                            </p>
-
-
-                            <div class="product-meta">
-
-                                <span class="price">
-
-                                    TZS
-                                    {{ number_format($product->price, 0) }}
-
-                                </span>
-
-
-                                @if ($product->size_volume)
-
-                                    <span class="size">
-
-                                        {{ $product->size_volume }}
-
-                                    </span>
-
-                                @endif
-
-                            </div>
-
-
-                            <div class="product-actions">
-
-                                <a
-                                    href="{{ route('product.show', $product) }}"
-                                    class="view-button"
-                                >
-                                    View Details
-                                </a>
-
-
-                                @if ($product->is_available)
-
-                                    <form
-                                        action="{{ route('cart.add', $product) }}"
-                                        method="POST"
-                                        style="flex: 1;"
-                                    >
-
-                                        @csrf
-
-                                        <button
-                                            type="submit"
-                                            class="cart-action"
-                                        >
-                                            Add to Cart
-                                        </button>
-
-                                    </form>
-
-                                @else
-
-                                    <button
-                                        type="button"
-                                        class="cart-action"
-                                        disabled
-                                    >
-                                        Unavailable
-                                    </button>
-
-                                @endif
-
-                            </div>
-
-                        </div>
-
-                    </article>
+                    </a>
 
                 @endforeach
 
             </div>
 
-        @else
+        </section>
 
-            <div class="empty-products">
+        <!-- PRODUCT COLLECTION -->
 
-                <h3>
-                    No products available
-                </h3>
+        <section class="products-section" id="products">
+
+            <div class="section-topline">
+                <p class="section-kicker">The bottle selection</p>
+                <span class="section-number">02 / THE COLLECTION</span>
+            </div>
+
+            <div class="section-heading">
+
+                <h2>Selected for discovery.</h2>
 
                 <p>
-                    There are currently no products available.
-                    Please check back later.
+                    Browse the available collection and find
+                    your next purchase.
                 </p>
 
             </div>
 
-        @endif
+            @if ($products->count())
+
+                <div class="products">
+
+                    @foreach ($products as $product)
+
+                        <article class="product">
+
+                            <a
+                                href="{{ route('product.show', $product) }}"
+                                class="product-image"
+                                aria-label="View {{ $product->name }}"
+                            >
+
+                                <img
+                                    src="{{ asset('storage/' . $product->image) }}"
+                                    alt="{{ $product->name }}"
+                                    loading="lazy"
+                                >
+
+                                @if ($product->is_available)
+
+                                    <span class="availability">
+                                            Available
+                                        </span>
+
+                                @else
+
+                                    <span class="availability unavailable">
+                                            Unavailable
+                                        </span>
+
+                                @endif
+
+                            </a>
+
+                            <div class="product-content">
+
+                                <p class="product-category">
+                                    {{ $product->category->name }}
+                                </p>
+
+                                <h3 class="product-title">
+                                    <a href="{{ route('product.show', $product) }}">
+                                        {{ $product->name }}
+                                    </a>
+                                </h3>
+
+                                <p class="product-description">
+                                    {{ $product->description }}
+                                </p>
+
+                                <div class="product-meta">
+
+                                        <span class="price">
+                                            TZS {{ number_format($product->price, 0) }}
+                                        </span>
+
+                                    @if ($product->size_volume)
+                                        <span class="size">
+                                                {{ $product->size_volume }}
+                                            </span>
+                                    @endif
+
+                                </div>
+
+                                <div class="product-actions">
+
+                                    <a
+                                        href="{{ route('product.show', $product) }}"
+                                        class="view-button"
+                                    >
+                                        View bottle
+                                    </a>
+
+                                    @if ($product->is_available)
+
+                                        <form
+                                            action="{{ route('cart.add', $product) }}"
+                                            method="POST"
+                                            style="flex: 1;"
+                                        >
+
+                                            @csrf
+
+                                            <button
+                                                type="submit"
+                                                class="cart-action"
+                                            >
+                                                Add to cart
+                                            </button>
+
+                                        </form>
+
+                                    @else
+
+                                        <button
+                                            type="button"
+                                            class="cart-action"
+                                            disabled
+                                        >
+                                            Unavailable
+                                        </button>
+
+                                    @endif
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    @endforeach
+
+                </div>
+
+            @else
+
+                <div class="empty-products">
+
+                    <h3>The collection is being prepared.</h3>
+
+                    <p>
+                        There are currently no products available.
+                        Please check back later.
+                    </p>
+
+                </div>
+
+            @endif
+
+        </section>
+
+    </div>
+
+    <!-- EDITORIAL FEATURE -->
+
+    <section class="editorial-section">
+
+        <div class="editorial-frame">
+
+            <div class="editorial-image"></div>
+
+            <div class="editorial-copy">
+
+                <p class="section-kicker">
+                    Beyond the ordinary
+                </p>
+
+                <h2>
+                    Some bottles make the occasion.
+                </h2>
+
+                <p>
+                    From a dinner shared with friends to a
+                    celebration worth remembering, discover
+                    bottles for different moments.
+                </p>
+
+                <a href="#products" class="editorial-link">
+                    Discover the collection ↗
+                </a>
+
+            </div>
+
+        </div>
 
     </section>
 
+    <!-- CLOSING VISUAL -->
 
-</main>
+    <section class="detail-strip">
 
+        <div class="detail-inner">
 
-<!-- =============================================================
-     FOOTER
-============================================================= -->
-
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <div>
-
-            <div class="footer-logo">
-                Ali <span>Africa</span>
-            </div>
+            <h2>
+                Good bottles.
+                Better moments.
+            </h2>
 
             <p>
-                Quality products, made simple.
+                Discover the Ali Africa collection and
+                find something worth sharing.
             </p>
 
         </div>
 
-        <p>
-            © {{ date('Y') }} Ali Africa. All rights reserved.
-        </p>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="{{ route('home') }}" class="brand">
+                    <span class="brand-name">Ali Africa</span>
+                    <span class="brand-caption">The Bottle House</span>
+                </a>
+
+                <p class="footer-description">
+                    A destination for discovering spirits,
+                    wines and exceptional drinks.
+                </p>
+
+            </div>
+
+            <div class="footer-note">
+                Discover the collection.<br>
+                Choose responsibly.
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © {{ date('Y') }} Ali Africa. All rights reserved.
+            </p>
+
+            <p>
+                Please enjoy responsibly. 18+ only.
+            </p>
+
+        </div>
 
     </div>
 
 </footer>
 
-
 </body>
-
 </html>
-

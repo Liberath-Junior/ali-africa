@@ -20,7 +20,7 @@ return new class extends Migration
 
             $table->decimal('price', 12, 2);
 
-            $table->text('image');
+            $table->string('image')->nullable();
 
             $table->string('size_volume')->nullable();
 

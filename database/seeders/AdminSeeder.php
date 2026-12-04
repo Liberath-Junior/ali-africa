@@ -8,16 +8,15 @@ use App\Models\Admin;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Admin::create([
-            'full_name' => 'Ali Africa Admin',
-            'email' => 'admin@aliafrica.com',
-            'password_hash' => Hash::make('Admin@12345'),
-            'is_active' => true,
-        ]);
+        Admin::updateOrCreate(
+            ['email' => 'admin@aliafrica.com'],
+            [
+                'full_name'     => 'Ali Africa Admin',
+                'password_hash' => Hash::make('Admin@12345'),
+                'is_active'     => true,
+            ]
+        );
     }
 }

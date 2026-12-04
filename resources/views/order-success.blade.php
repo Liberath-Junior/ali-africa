@@ -1,793 +1,712 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    ```
-    <title>Order Confirmed - Ali Africa</title>
+    <title>Order Confirmed — Ali Africa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
+        :root {
+            --ink: #24211f;
+            --muted: #77716c;
+            --paper: #f3f0e9;
+            --white: #fffefa;
+            --line: #e4ded5;
+            --wine: #642b35;
+            --wine-dark: #411b24;
+            --amber: #b47b3c;
+            --stone: #ebe7df;
+            --sage: #4a6b52;
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7f5;
-            color: #17221d;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a {
-            color: inherit;
-        }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; cursor: pointer; }
+        img { display: block; max-width: 100%; }
 
-        .page {
-            min-height: 100vh;
-        }
-
-        /* =========================
-           HEADER
-        ========================== */
-
-        .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8e4;
-            padding: 18px 5%;
-        }
-
-        .topbar-inner {
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: 800;
-            color: #176b4d;
-            letter-spacing: -0.5px;
-        }
-
-        .shop-link {
-            text-decoration: none;
-            color: #176b4d;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .shop-link:hover {
-            text-decoration: underline;
-        }
-
-        /* =========================
-           MAIN
-        ========================== */
-
-        .container {
-            width: min(1100px, 92%);
-            margin: 0 auto;
-            padding: 50px 0 70px;
-        }
-
-        /* =========================
-           SUCCESS HEADER
-        ========================== */
-
-        .success-header {
-            text-align: center;
-            max-width: 650px;
-            margin: 0 auto 35px;
-        }
-
-        .success-icon {
-            width: 76px;
-            height: 76px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            background: #176b4d;
-            color: #ffffff;
+        /* ANNOUNCEMENT */
+        .announcement {
+            min-height: 34px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 38px;
+            padding: 7px 15px;
+            background: var(--wine-dark);
+            color: #f7eee8;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        /* HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(243, 240, 233, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
+        }
+
+        .header-inner {
+            max-width: 1440px;
+            min-height: 83px;
+            margin: auto;
+            padding: 0 5.5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+        }
+
+        .brand {
+            width: fit-content;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 31px;
+            letter-spacing: -.7px;
+        }
+
+        .brand-caption {
+            margin-top: 5px;
+            font-size: 8px;
             font-weight: 700;
-            box-shadow: 0 12px 30px rgba(23, 107, 77, 0.18);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--wine);
         }
 
-        .success-header h1 {
-            margin: 0 0 10px;
-            font-size: 36px;
-            letter-spacing: -1px;
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 34px;
         }
 
-        .success-header p {
-            margin: 0;
-            color: #6d7772;
-            font-size: 16px;
-            line-height: 1.6;
+        .navigation a {
+            color: #514a45;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color .2s ease;
         }
 
-        /* =========================
-           ORDER REFERENCE
-        ========================== */
+        .navigation a:hover { color: var(--wine); }
 
-        .reference-card {
-            background: #176b4d;
-            color: #ffffff;
-            border-radius: 18px;
-            padding: 24px 28px;
-            margin-bottom: 25px;
+        .header-actions { display: flex; justify-content: flex-end; }
+
+        .cart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 17px;
+            border: 1px solid #cfc5ba;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .cart-link:hover {
+            background: var(--wine);
+            border-color: var(--wine);
+            color: white;
+        }
+
+        .cart-symbol { font-size: 16px; }
+
+        /* PAGE */
+        .page {
+            max-width: 1440px;
+            margin: auto;
+            padding: 55px 5.5% 100px;
+        }
+
+        .section-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-kicker {
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-number {
+            color: #a49b91;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* SUCCESS HERO */
+        .success-hero {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .success-mark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 26px;
+            border: 1px solid var(--wine);
+            border-radius: 50%;
             display: flex;
             align-items: center;
+            justify-content: center;
+            color: var(--wine);
+            font-size: 26px;
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .success-hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(42px, 5.5vw, 64px);
+            font-weight: 400;
+            line-height: .98;
+            letter-spacing: -.8px;
+            margin-bottom: 18px;
+        }
+
+        .success-hero h1 em {
+            color: var(--wine);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .success-hero p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.85;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* REFERENCE CARD */
+        .reference-card {
+            display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 20px;
+            padding: 28px 34px;
+            background: var(--wine-dark);
+            color: white;
+            margin-bottom: 32px;
+            border-left: 4px solid var(--amber);
         }
 
         .reference-label {
-            margin: 0 0 6px;
-            font-size: 13px;
-            opacity: 0.8;
+            color: #d6ad7e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
         }
 
         .reference-number {
-            margin: 0;
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(24px, 3vw, 34px);
+            font-weight: 400;
+            letter-spacing: .5px;
+            line-height: 1;
         }
 
-        .status {
+        .status-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 9px 13px;
-            border-radius: 30px;
-            background: rgba(255, 255, 255, 0.14);
-            font-size: 13px;
+            gap: 8px;
+            padding: 9px 14px;
+            background: rgba(255, 255, 255, .10);
+            border: 1px solid rgba(255, 255, 255, .22);
+            color: #f3e4d2;
+            font-size: 10px;
             font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            white-space: nowrap;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
+        .status-pill .dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: #ffffff;
+            background: var(--amber);
         }
 
-        /* =========================
-           LAYOUT
-        ========================== */
-
+        /* GRID */
         .content-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
-            gap: 25px;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            gap: 30px;
             align-items: start;
         }
 
-        .card {
-            background: #ffffff;
-            border: 1px solid #e2e8e4;
-            border-radius: 18px;
-            padding: 27px;
-            box-shadow: 0 8px 25px rgba(23, 34, 29, 0.04);
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
         }
 
-        .card + .card {
-            margin-top: 20px;
+        /* CARD */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            padding: 32px;
         }
 
         .card-title {
-            margin: 0 0 20px;
-            font-size: 20px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 22px;
+            line-height: 1.1;
         }
 
-        /* =========================
-           ITEMS
-        ========================== */
+        /* ITEMS */
+        .order-items { border-top: 1px solid var(--line); }
 
         .order-item {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
             padding: 16px 0;
-            border-bottom: 1px solid #e2e8e4;
+            border-bottom: 1px solid var(--line);
         }
 
-        .order-item:first-child {
-            padding-top: 0;
-        }
+        .order-item:last-child { border-bottom: none; padding-bottom: 0; }
 
-        .order-item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .product-image {
-            width: 72px;
-            height: 72px;
+        .order-image {
+            width: 68px;
+            height: 68px;
             flex-shrink: 0;
+            background: var(--stone);
             object-fit: contain;
-            border: 1px solid #e2e8e4;
-            border-radius: 12px;
-            background: #f8faf8;
+            mix-blend-mode: multiply;
         }
 
-        .item-details {
-            flex: 1;
-            min-width: 0;
+        .order-image.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 18px;
         }
+
+        .item-details { flex: 1; min-width: 0; }
 
         .item-name {
-            margin: 0 0 7px;
-            font-size: 15px;
-            font-weight: 700;
+            font-family: 'Instrument Serif', serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 5px;
         }
 
-        .item-meta {
-            margin: 0;
-            color: #6d7772;
-            font-size: 13px;
-        }
+        .item-meta { color: var(--muted); font-size: 11px; }
 
         .item-total {
-            white-space: nowrap;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
+            white-space: nowrap;
+            text-align: right;
         }
 
-        /* =========================
-           CUSTOMER INFORMATION
-        ========================== */
-
+        /* INFO */
         .info-group {
             padding: 14px 0;
-            border-bottom: 1px solid #e2e8e4;
+            border-bottom: 1px solid var(--line);
         }
 
-        .info-group:first-child {
-            padding-top: 0;
-        }
-
-        .info-group:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
+        .info-group:first-child { padding-top: 0; }
+        .info-group:last-child { border-bottom: none; padding-bottom: 0; }
 
         .info-label {
-            margin: 0 0 6px;
-            color: #6d7772;
-            font-size: 12px;
+            color: var(--muted);
+            font-size: 10px;
             font-weight: 700;
+            letter-spacing: 1.3px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            margin-bottom: 7px;
         }
 
-        .info-value {
-            margin: 0;
-            font-size: 15px;
-            line-height: 1.5;
-        }
+        .info-value { font-size: 13px; line-height: 1.65; }
 
-        /* =========================
-           SUMMARY
-        ========================== */
+        /* SUMMARY */
+        .summary { position: sticky; top: 110px; }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            gap: 20px;
-            padding: 11px 0;
-            color: #6d7772;
-            font-size: 14px;
+            gap: 15px;
+            padding: 10px 0;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .summary-row strong {
-            color: #17221d;
+            color: var(--ink);
+            font-weight: 600;
         }
 
-        .total-row {
-            border-top: 1px solid #e2e8e4;
-            margin-top: 10px;
-            padding-top: 20px;
-            color: #17221d;
-            font-size: 20px;
-            font-weight: 800;
+        .summary-row.total-row {
+            border-top: 1px solid var(--line);
+            margin-top: 6px;
+            padding-top: 18px;
+            align-items: baseline;
         }
 
-        .total-row strong {
-            font-size: 20px;
+        .summary-row.total-row span:first-child {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ink);
         }
 
-        /* =========================
-           NEXT STEPS
-        ========================== */
+        .summary-row.total-row strong {
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            color: var(--wine);
+            font-weight: 400;
+        }
 
         .next-step {
             display: flex;
-            gap: 13px;
-            padding: 15px;
+            gap: 12px;
+            align-items: flex-start;
             margin-top: 22px;
-            border-radius: 12px;
-            background: #f2f8f5;
-            color: #0f5138;
-            font-size: 13px;
-            line-height: 1.5;
+            padding: 16px;
+            background: var(--paper);
+            border-left: 2px solid var(--wine);
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.75;
         }
 
         .next-step-icon {
-            width: 28px;
-            height: 28px;
-            flex-shrink: 0;
+            flex: 0 0 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wine);
+            color: white;
+            font-size: 11px;
             border-radius: 50%;
-            background: #176b4d;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 700;
         }
 
-        /* =========================
-           BUTTONS
-        ========================== */
+        .next-step strong { color: var(--ink); font-weight: 700; }
 
+        /* ACTIONS */
         .actions {
-            margin-top: 25px;
             display: flex;
-            gap: 12px;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
         }
 
-        .button {
-            flex: 1;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 48px;
-            padding: 12px 18px;
-            border-radius: 11px;
-            text-decoration: none;
-            font-size: 14px;
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 15px 20px;
+            font-size: 11px;
             font-weight: 700;
-            transition: 0.2s ease;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            transition: background .2s, color .2s, border-color .2s;
         }
 
-        .primary-button {
-            background: #176b4d;
-            color: #ffffff;
+        .btn-primary {
+            background: var(--wine);
+            color: white;
+            border: 1px solid var(--wine);
         }
 
-        .primary-button:hover {
-            background: #0f5138;
-            transform: translateY(-1px);
+        .btn-primary:hover {
+            background: var(--wine-dark);
+            border-color: var(--wine-dark);
         }
 
-        .secondary-button {
-            background: #ffffff;
-            color: #176b4d;
-            border: 1px solid #cdd8d2;
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid #cfc5ba;
         }
 
-        .secondary-button:hover {
-            background: #f2f8f5;
+        .btn-secondary:hover {
+            background: var(--paper);
+            border-color: var(--wine);
+            color: var(--wine);
         }
-
-        /* =========================
-           FOOTER MESSAGE
-        ========================== */
 
         .thank-you {
             text-align: center;
-            margin-top: 35px;
-            color: #6d7772;
-            font-size: 13px;
+            margin-top: 55px;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
         }
 
-        /* =========================
-           RESPONSIVE
-        ========================== */
+        /* FOOTER */
+        .footer { background: #251d1d; color: #f5eee7; }
 
-        @media (max-width: 850px) {
-
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-
+        .footer-inner {
+            max-width: 1440px;
+            margin: auto;
+            padding: 40px 5.5% 25px;
         }
 
-        @media (max-width: 600px) {
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #4a3d3a;
+            color: #aa9b91;
+            font-size: 10px;
+        }
 
-            .topbar {
-                padding: 16px 4%;
-            }
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .summary { position: static; }
+        }
 
-            .shop-link {
-                display: none;
-            }
-
-            .container {
-                width: 92%;
-                padding: 35px 0 50px;
-            }
-
-            .success-header h1 {
-                font-size: 29px;
-            }
-
-            .success-header p {
-                font-size: 14px;
-            }
-
-            .success-icon {
-                width: 68px;
-                height: 68px;
-                font-size: 32px;
-            }
-
-            .reference-card {
-                padding: 20px;
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .reference-number {
-                font-size: 20px;
-            }
-
-            .card {
-                padding: 20px;
-                border-radius: 15px;
-            }
-
-            .order-item {
-                align-items: flex-start;
-            }
-
-            .product-image {
-                width: 60px;
-                height: 60px;
-            }
-
-            .item-total {
-                font-size: 13px;
-            }
-
-            .actions {
-                flex-direction: column;
-            }
-
+        @media (max-width: 760px) {
+            .announcement { font-size: 8px; letter-spacing: 1.2px; }
+            .header-inner { min-height: 70px; padding: 0 20px; grid-template-columns: 1fr auto; }
+            .brand-name { font-size: 27px; }
+            .navigation { display: none; }
+            .cart-link { padding: 10px 12px; font-size: 9px; }
+            .page { padding: 40px 20px 65px; }
+            .success-hero h1 { font-size: 40px; }
+            .reference-card { padding: 22px 24px; flex-direction: column; align-items: flex-start; }
+            .card { padding: 24px; }
+            .card-title { font-size: 24px; }
+            .order-item { align-items: flex-start; }
+            .order-image { width: 58px; height: 58px; }
+            .footer-inner { padding: 35px 20px 22px; }
+            .footer-bottom { flex-direction: column; }
         }
     </style>
-    ```
-
 </head>
 
 <body>
 
-<div class="page">
+<div class="announcement">
+    A considered collection of spirits, wines and exceptional drinks
+</div>
 
-    ```
-    <header class="topbar">
+<header class="header">
+    <div class="header-inner">
 
-        <div class="topbar-inner">
+        <a href="{{ route('home') }}" class="brand">
+            <span class="brand-name">Ali Africa</span>
+            <span class="brand-caption">The Bottle House</span>
+        </a>
 
-            <a
-                href="{{ route('home') }}"
-                class="brand"
-            >
-                Ali Africa
-            </a>
+        <nav class="navigation">
+            <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('home') }}#categories">Categories</a>
+            <a href="{{ route('home') }}#products">The Collection</a>
+        </nav>
 
-            <a
-                href="{{ route('home') }}"
-                class="shop-link"
-            >
+        <div class="header-actions">
+            <a href="{{ route('home') }}" class="cart-link">
+                <span class="cart-symbol">↗</span>
                 Continue Shopping
             </a>
-
         </div>
 
-    </header>
+    </div>
+</header>
 
+<main class="page">
 
-    <main class="container">
+    <div class="section-topline">
+        <p class="section-kicker">Order confirmed</p>
+        <span class="section-number">04 / CONFIRMATION</span>
+    </div>
 
-        <!-- SUCCESS MESSAGE -->
+    <section class="success-hero">
+        <div class="success-mark">✓</div>
+        <h1>Thank you, your order is <em>placed.</em></h1>
+        <p>
+            We've received your order and will review it shortly.
+            Our team will confirm the details and arrange delivery
+            using the phone number you provided.
+        </p>
+    </section>
 
-        <section class="success-header">
+    <section class="reference-card">
+        <div>
+            <p class="reference-label">Order reference</p>
+            <p class="reference-number">{{ $order->order_reference }}</p>
+        </div>
 
-            <div class="success-icon">
-                ✓
-            </div>
+        <div class="status-pill">
+            <span class="dot"></span>
+            {{ str_replace('_', ' ', $order->status) }}
+        </div>
+    </section>
 
-            <h1>
-                Order placed successfully!
-            </h1>
+    <div class="content-grid">
 
-            <p>
-                Thank you for shopping with Ali Africa.
-                We've received your order and will review it shortly.
-            </p>
+        <!-- LEFT -->
+        <div class="stack">
 
-        </section>
+            <section class="card">
+                <h2 class="card-title">Your order</h2>
 
-
-        <!-- ORDER REFERENCE -->
-
-        <section class="reference-card">
-
-            <div>
-
-                <p class="reference-label">
-                    ORDER REFERENCE
-                </p>
-
-                <p class="reference-number">
-                    {{ $order->order_reference }}
-                </p>
-
-            </div>
-
-            <div class="status">
-
-                <span class="status-dot"></span>
-
-                {{ $order->status }}
-
-            </div>
-
-        </section>
-
-
-        <div class="content-grid">
-
-            <!-- LEFT COLUMN -->
-
-            <div>
-
-                <!-- ORDER ITEMS -->
-
-                <section class="card">
-
-                    <h2 class="card-title">
-                        Your order
-                    </h2>
-
+                <div class="order-items">
                     @foreach ($order->items as $item)
-
                         <div class="order-item">
 
                             @if ($item->product)
-
                                 <img
                                     src="{{ asset('storage/' . $item->product->image) }}"
                                     alt="{{ $item->product_name }}"
-                                    class="product-image"
+                                    class="order-image"
                                 >
-
                             @else
-
-                                <div class="product-image"></div>
-
+                                <div class="order-image placeholder">↗</div>
                             @endif
 
-
                             <div class="item-details">
-
-                                <p class="item-name">
-                                    {{ $item->product_name }}
-                                </p>
-
+                                <p class="item-name">{{ $item->product_name }}</p>
                                 <p class="item-meta">
-
-                                    {{ $item->quantity }}
-                                    ×
+                                    {{ $item->quantity }} ×
                                     TZS {{ number_format($item->unit_price, 2) }}
-
                                 </p>
-
                             </div>
-
 
                             <div class="item-total">
-
-                                TZS
-                                {{ number_format($item->subtotal, 2) }}
-
+                                TZS {{ number_format($item->subtotal, 2) }}
                             </div>
 
                         </div>
-
                     @endforeach
-
-                </section>
-
-
-                <!-- DELIVERY INFORMATION -->
-
-                <section class="card">
-
-                    <h2 class="card-title">
-                        Delivery information
-                    </h2>
-
-
-                    <div class="info-group">
-
-                        <p class="info-label">
-                            Customer
-                        </p>
-
-                        <p class="info-value">
-                            {{ $order->customer_name }}
-                        </p>
-
-                    </div>
-
-
-                    <div class="info-group">
-
-                        <p class="info-label">
-                            Phone
-                        </p>
-
-                        <p class="info-value">
-                            {{ $order->customer_phone }}
-                        </p>
-
-                    </div>
-
-
-                    <div class="info-group">
-
-                        <p class="info-label">
-                            Delivery address
-                        </p>
-
-                        <p class="info-value">
-                            {{ $order->delivery_address }}
-                        </p>
-
-                    </div>
-
-
-                    @if ($order->additional_info)
-
-                        <div class="info-group">
-
-                            <p class="info-label">
-                                Additional information
-                            </p>
-
-                            <p class="info-value">
-                                {{ $order->additional_info }}
-                            </p>
-
-                        </div>
-
-                    @endif
-
-                </section>
-
-            </div>
-
-
-            <!-- RIGHT COLUMN -->
-
-            <aside>
-
-                <section class="card">
-
-                    <h2 class="card-title">
-                        Order summary
-                    </h2>
-
-
-                    <div class="summary-row">
-
-                    <span>
-                        Products
-                    </span>
-
-                        <strong>
-                            TZS {{ number_format($order->product_total, 2) }}
-                        </strong>
-
-                    </div>
-
-
-                    <div class="summary-row">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                        <strong>
-                            TZS {{ number_format($order->delivery_fee, 2) }}
-                        </strong>
-
-                    </div>
-
-
-                    <div class="summary-row total-row">
-
-                    <span>
-                        Total
-                    </span>
-
-                        <strong>
-                            TZS {{ number_format($order->final_total, 2) }}
-                        </strong>
-
-                    </div>
-
-
-                    <div class="next-step">
-
-                        <div class="next-step-icon">
-                            ✓
-                        </div>
-
-                        <div>
-
-                            <strong>
-                                What happens next?
-                            </strong>
-
-                            <br>
-
-                            Your order is currently
-                            <strong>{{ $order->status }}</strong>.
-                            Ali Africa will review and confirm your order
-                            before delivery.
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <div class="actions">
-
-                    <a
-                        href="{{ route('home') }}"
-                        class="button primary-button"
-                    >
-                        Continue Shopping
-                    </a>
-
-                    <a
-                        href="{{ route('cart.index') }}"
-                        class="button secondary-button"
-                    >
-                        View Cart
-                    </a>
-
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title">Delivery information</h2>
+
+                <div class="info-group">
+                    <p class="info-label">Customer</p>
+                    <p class="info-value">{{ $order->customer_name }}</p>
                 </div>
 
-            </aside>
+                <div class="info-group">
+                    <p class="info-label">Phone</p>
+                    <p class="info-value">{{ $order->customer_phone }}</p>
+                </div>
+
+                <div class="info-group">
+                    <p class="info-label">Delivery address</p>
+                    <p class="info-value">{{ $order->delivery_address }}</p>
+                </div>
+
+                @if ($order->additional_info)
+                    <div class="info-group">
+                        <p class="info-label">Additional information</p>
+                        <p class="info-value">{{ $order->additional_info }}</p>
+                    </div>
+                @endif
+            </section>
 
         </div>
 
+        <!-- RIGHT -->
+        <aside>
+            <section class="card summary">
 
-        <p class="thank-you">
-            Thank you for choosing Ali Africa.
-        </p>
+                <h2 class="card-title">Order summary</h2>
 
-    </main>
-    ```
+                <div class="summary-row">
+                    <span>Products</span>
+                    <strong>TZS {{ number_format($order->product_total, 2) }}</strong>
+                </div>
 
-</div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>TZS {{ number_format($order->delivery_fee, 2) }}</strong>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <strong>TZS {{ number_format($order->final_total, 2) }}</strong>
+                </div>
+
+                <div class="next-step">
+                    <span class="next-step-icon">✓</span>
+                    <div>
+                        <strong>What happens next?</strong><br>
+                        Your order is currently
+                        <strong>{{ $order->status }}</strong>.
+                        Ali Africa will review and confirm your order
+                        before delivery.
+                    </div>
+                </div>
+
+            </section>
+
+            <div class="actions">
+                <a href="{{ route('home') }}" class="btn btn-primary">
+                    Continue Shopping
+                </a>
+                <a href="{{ route('cart.index') }}" class="btn btn-secondary">
+                    View Cart
+                </a>
+            </div>
+        </aside>
+
+    </div>
+
+    <p class="thank-you">Thank you for choosing Ali Africa</p>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <p>© {{ date('Y') }} Ali Africa. All rights reserved.</p>
+            <p>Please enjoy responsibly. 18+ only.</p>
+        </div>
+    </div>
+</footer>
 
 </body>
-
 </html>

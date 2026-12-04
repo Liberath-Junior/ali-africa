@@ -1,466 +1,520 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    ```
-    <title>{{ $product->name }} - Ali Africa</title>
+    <title>{{ $product->name }} — Ali Africa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --oxblood: #642b35;
+            --oxblood-dark: #492029;
+            --ink: #282523;
+            --muted: #827b75;
+            --stone: #f4f0e9;
+            --paper: #faf8f4;
+            --line: #e7e0d7;
+            --white: #fff;
+            --green: #466b4c;
+            --red: #a43c3c;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f7f8fa;
-            color: #1f2937;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
+            color: inherit;
             text-decoration: none;
         }
 
-        /* =========================
-           HEADER
-        ========================= */
+        button {
+            font: inherit;
+        }
+
+        /* HEADER */
 
         .header {
-            background: white;
-            border-bottom: 1px solid #e5e7eb;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 20;
+            background: rgba(250, 248, 244, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
         }
 
         .header-inner {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: auto;
-            padding: 18px 25px;
-
+            padding: 20px 6%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
         }
 
         .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: #111827;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -1px;
         }
 
         .logo span {
-            color: #198754;
+            color: var(--oxblood);
+        }
+
+        .logo-caption {
+            display: block;
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 2.4px;
+            text-transform: uppercase;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .back-home {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-home:hover {
+            color: var(--oxblood);
         }
 
         .cart-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-
-            padding: 10px 16px;
-
-            background: #f1f5f3;
-            color: #198754;
-
-            border-radius: 8px;
-
+            gap: 10px;
+            padding: 12px 19px;
+            background: var(--oxblood);
+            color: white;
+            font-size: 13px;
             font-weight: 600;
+            transition: background .2s ease;
         }
 
         .cart-link:hover {
-            background: #e4eee8;
+            background: var(--oxblood-dark);
         }
 
-        /* =========================
-           MAIN
-        ========================= */
+        /* PAGE */
 
-        .container {
-            max-width: 1200px;
+        .page {
+            max-width: 1400px;
             margin: auto;
-            padding: 35px 25px 60px;
+            padding: 35px 6% 90px;
         }
-
-        /* =========================
-           BREADCRUMB
-        ========================= */
 
         .breadcrumb {
-            margin-bottom: 30px;
-
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
-
-            font-size: 14px;
-            color: #6b7280;
+            gap: 11px;
+            margin-bottom: 32px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
-        .breadcrumb a {
-            color: #198754;
-            font-weight: 600;
+        .breadcrumb a:hover {
+            color: var(--oxblood);
         }
 
         .breadcrumb .separator {
-            color: #9ca3af;
+            color: #b8afa5;
         }
 
-        /* =========================
-           PRODUCT LAYOUT
-        ========================= */
+        .breadcrumb .current {
+            color: var(--ink);
+            font-weight: 600;
+        }
 
-        .product-card {
-            background: white;
-            border: 1px solid #e5e7eb;
-            border-radius: 18px;
+        /* PRODUCT LAYOUT */
 
-            padding: 30px;
-
+        .product-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-
-            gap: 55px;
-
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: clamp(45px, 7vw, 105px);
+            align-items: start;
         }
 
-        /* =========================
-           IMAGE
-        ========================= */
+        /* IMAGE */
 
-        .image-section {
-            display: flex;
-            flex-direction: column;
+        .image-column {
+            position: sticky;
+            top: 110px;
         }
 
-        .image-wrapper {
-            width: 100%;
-            min-height: 520px;
-
-            background: #fafafa;
-            border: 1px solid #eeeeee;
-            border-radius: 16px;
-
+        .image-stage {
+            min-height: 620px;
+            padding: 45px;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            padding: 35px;
+            background: var(--stone);
+            position: relative;
+            overflow: hidden;
         }
 
-        .image-wrapper img {
-            width: 100%;
-            height: 450px;
+        .image-stage::before {
+            content: "";
+            position: absolute;
+            width: 65%;
+            height: 65%;
+            border: 1px solid rgba(100, 43, 53, .10);
+            border-radius: 50%;
+        }
 
-            object-fit: contain;
-
+        .image-stage img {
+            position: relative;
+            z-index: 1;
             display: block;
+            width: 100%;
+            height: 520px;
+            object-fit: contain;
         }
 
-        /* =========================
-           PRODUCT INFORMATION
-        ========================= */
+        .image-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 15px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* DETAILS */
 
         .details {
-            padding: 10px 5px;
-            display: flex;
-            flex-direction: column;
+            padding-top: 22px;
         }
 
-        .category {
-            display: inline-block;
-
-            width: fit-content;
-
-            padding: 7px 12px;
-
-            background: #eef7f1;
-            color: #198754;
-
-            border-radius: 20px;
-
-            font-size: 13px;
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            color: var(--oxblood);
+            font-size: 11px;
             font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
-            margin-bottom: 18px;
+        .eyebrow::before {
+            content: "";
+            width: 27px;
+            height: 1px;
+            background: var(--oxblood);
         }
 
         .product-name {
-            font-size: 38px;
-            line-height: 1.15;
-
-            margin: 0 0 18px;
-
-            color: #111827;
+            margin: 0;
+            max-width: 600px;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(46px, 5.3vw, 72px);
+            font-weight: 400;
+            line-height: .98;
+            letter-spacing: -.8px;
         }
 
         .description {
-            font-size: 16px;
-            line-height: 1.7;
-
-            color: #6b7280;
-
-            margin-bottom: 25px;
+            max-width: 510px;
+            margin: 24px 0 32px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
         }
 
-        /* =========================
-           PRICE
-        ========================= */
+        /* PRICE */
 
-        .price-box {
-            padding: 20px 0;
-
-            border-top: 1px solid #eeeeee;
-            border-bottom: 1px solid #eeeeee;
-
-            margin-bottom: 25px;
+        .price-section {
+            padding: 25px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
         }
 
         .price-label {
-            font-size: 13px;
-            color: #6b7280;
-
-            margin-bottom: 5px;
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
         }
 
         .price {
-            font-size: 32px;
-            font-weight: 800;
-
-            color: #198754;
+            color: var(--oxblood);
+            font-size: 31px;
+            font-weight: 700;
+            letter-spacing: -1px;
         }
 
-        /* =========================
-           PRODUCT META
-        ========================= */
+        .currency {
+            margin-right: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
 
-        .meta {
+        /* PRODUCT INFORMATION */
+
+        .product-meta {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-
-            gap: 12px;
-
-            margin-bottom: 25px;
-        }
-
-        .meta-item {
-            background: #f8f9fa;
-
-            padding: 15px;
-
-            border-radius: 10px;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid var(--line);
         }
 
         .meta-label {
             display: block;
-
-            font-size: 12px;
-            color: #6b7280;
-
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
         }
 
         .meta-value {
-            font-size: 15px;
-            font-weight: 700;
-
-            color: #1f2937;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        /* =========================
-           AVAILABILITY
-        ========================= */
+        /* AVAILABILITY */
 
         .availability {
             display: flex;
             align-items: center;
-            gap: 9px;
-
-            margin-bottom: 25px;
-
+            gap: 10px;
+            margin: 25px 0;
+            color: var(--green);
+            font-size: 12px;
             font-weight: 700;
         }
 
         .availability-dot {
-            width: 10px;
-            height: 10px;
-
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-
-            background: #198754;
+            background: var(--green);
         }
 
         .availability.unavailable {
-            color: #dc3545;
+            color: var(--red);
         }
 
         .availability.unavailable .availability-dot {
-            background: #dc3545;
+            background: var(--red);
         }
 
-        /* =========================
-           CART FORM
-        ========================= */
+        /* CART */
 
         .cart-form {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 17px;
         }
 
-        .quantity-label {
-            font-size: 14px;
+        .quantity-heading {
+            color: var(--ink);
+            font-size: 12px;
             font-weight: 700;
+        }
+
+        .purchase-controls {
+            display: flex;
+            gap: 12px;
         }
 
         .quantity-control {
             display: flex;
             align-items: center;
-
-            width: fit-content;
-
-            border: 1px solid #d1d5db;
-            border-radius: 9px;
-
-            overflow: hidden;
+            height: 54px;
+            border: 1px solid var(--line);
+            background: white;
         }
 
         .quantity-control button {
             width: 42px;
-            height: 42px;
-
+            height: 100%;
             border: 0;
-            background: white;
-
-            font-size: 20px;
-
+            background: transparent;
+            color: var(--ink);
+            font-size: 19px;
             cursor: pointer;
-
-            color: #374151;
         }
 
         .quantity-control button:hover {
-            background: #f3f4f6;
+            background: var(--stone);
         }
 
         .quantity-control input {
-            width: 50px;
-            height: 42px;
-
+            width: 35px;
+            height: 100%;
+            padding: 0;
             border: 0;
-
-            border-left: 1px solid #e5e7eb;
-            border-right: 1px solid #e5e7eb;
-
-            text-align: center;
-
-            font-size: 16px;
-            font-weight: 700;
-
             outline: none;
+            background: transparent;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
         }
 
         .add-button {
-            width: 100%;
-
-            padding: 15px 20px;
-
-            border: none;
-            border-radius: 9px;
-
-            background: #198754;
+            flex: 1;
+            min-height: 54px;
+            padding: 14px 20px;
+            border: 0;
+            background: var(--oxblood);
             color: white;
-
-            font-size: 16px;
+            font-size: 12px;
             font-weight: 700;
-
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
             cursor: pointer;
-
-            transition: 0.2s ease;
+            transition: background .2s ease;
         }
 
         .add-button:hover {
-            background: #157347;
-            transform: translateY(-1px);
+            background: var(--oxblood-dark);
         }
-
-        /* =========================
-           UNAVAILABLE
-        ========================= */
 
         .unavailable-box {
-            padding: 16px;
-
-            background: #fff4f4;
-            border: 1px solid #f5c2c7;
-
-            color: #842029;
-
-            border-radius: 9px;
-
-            font-weight: 600;
+            padding: 18px;
+            border: 1px solid #ead1d1;
+            background: #f9eeee;
+            color: var(--red);
+            font-size: 13px;
+            line-height: 1.7;
         }
 
-        /* =========================
-           BACK LINK
-        ========================= */
+        /* SERVICE NOTE */
 
-        .back-link {
+        .service-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .service-mark {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 30px;
+            height: 30px;
+            border: 1px solid var(--line);
+            color: var(--oxblood);
+            font-size: 13px;
+        }
+
+        .service-note strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .service-note p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM */
+
+        .bottom-link {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-
-            margin-top: 25px;
-
-            color: #198754;
-
-            font-size: 14px;
+            gap: 10px;
+            margin-top: 45px;
+            color: var(--oxblood);
+            font-size: 12px;
             font-weight: 700;
+            letter-spacing: .5px;
         }
 
-        .back-link:hover {
-            text-decoration: underline;
+        .bottom-link:hover {
+            gap: 15px;
         }
 
-        /* =========================
-           MOBILE
-        ========================= */
+        .responsible-note {
+            margin-top: 75px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
 
-        @media (max-width: 850px) {
+        /* RESPONSIVE */
 
-            .product-card {
+        @media (max-width: 900px) {
+            .product-layout {
                 grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 20px;
+                gap: 35px;
             }
 
-            .image-wrapper {
-                min-height: 380px;
+            .image-column {
+                position: static;
             }
 
-            .image-wrapper img {
-                height: 330px;
+            .image-stage {
+                min-height: 480px;
+            }
+
+            .image-stage img {
+                height: 410px;
+            }
+
+            .details {
+                padding-top: 5px;
             }
 
             .product-name {
-                font-size: 30px;
+                max-width: 700px;
             }
-
         }
 
-        @media (max-width: 500px) {
-
+        @media (max-width: 600px) {
             .header-inner {
-                padding: 15px;
+                padding: 16px 5%;
             }
 
-            .container {
-                padding: 20px 15px 40px;
+            .header-right {
+                gap: 14px;
+            }
+
+            .back-home {
+                display: none;
             }
 
             .logo {
@@ -468,298 +522,307 @@
             }
 
             .cart-link {
-                padding: 9px 12px;
+                padding: 11px 14px;
+                font-size: 12px;
             }
 
-            .product-card {
-                border-radius: 12px;
-                padding: 15px;
+            .page {
+                padding: 23px 5% 55px;
             }
 
-            .image-wrapper {
-                min-height: 300px;
-                padding: 20px;
+            .breadcrumb {
+                margin-bottom: 22px;
+                font-size: 10px;
+                gap: 7px;
             }
 
-            .image-wrapper img {
-                height: 260px;
+            .image-stage {
+                min-height: 350px;
+                padding: 25px;
+            }
+
+            .image-stage img {
+                height: 300px;
+            }
+
+            .image-caption {
+                font-size: 8px;
             }
 
             .product-name {
-                font-size: 27px;
+                font-size: 49px;
+            }
+
+            .description {
+                margin: 18px 0 25px;
+                font-size: 13px;
             }
 
             .price {
-                font-size: 27px;
+                font-size: 28px;
             }
 
-            .meta {
-                grid-template-columns: 1fr;
+            .product-meta {
+                gap: 15px;
             }
 
+            .purchase-controls {
+                gap: 8px;
+            }
+
+            .quantity-control button {
+                width: 36px;
+            }
+
+            .quantity-control input {
+                width: 28px;
+            }
+
+            .add-button {
+                padding: 12px 8px;
+                font-size: 10px;
+            }
+
+            .responsible-note {
+                margin-top: 50px;
+            }
         }
     </style>
-    ```
-
 </head>
 
 <body>
 
 <header class="header">
-
-    ```
     <div class="header-inner">
 
         <a href="{{ route('home') }}" class="logo">
             Ali <span>Africa</span>
+            <span class="logo-caption">The Bottle House</span>
         </a>
 
-        <a href="{{ route('cart.index') }}" class="cart-link">
-            🛒 Cart
-        </a>
+        <div class="header-right">
+            <a href="{{ route('home') }}" class="back-home">
+                Continue exploring
+            </a>
+
+            <a href="{{ route('cart.index') }}" class="cart-link">
+                Cart <span>→</span>
+            </a>
+        </div>
 
     </div>
-    ```
-
 </header>
 
-<main class="container">
+<main class="page">
 
-    ```
-    <div class="breadcrumb">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}">Home</a>
 
-        <a href="{{ route('home') }}">
-            Home
-        </a>
+        <span class="separator">/</span>
 
-        <span class="separator">
-        /
-    </span>
+        @if ($product->category)
+            <a href="{{ route('category', $product->category) }}">
+                {{ $product->category->name }}
+            </a>
 
-        <a href="{{ route('category', $product->category) }}">
-            {{ $product->category->name }}
-        </a>
+            <span class="separator">/</span>
+        @endif
 
-        <span class="separator">
-        /
-    </span>
+        <span class="current">{{ $product->name }}</span>
+    </nav>
 
-        <span>
-        {{ $product->name }}
-    </span>
-
-    </div>
-
-
-    <div class="product-card">
-
+    <section class="product-layout">
 
         <!-- PRODUCT IMAGE -->
 
-        <div class="image-section">
+        <div class="image-column">
 
-            <div class="image-wrapper">
+            <div class="image-stage">
+                @if ($product->image)
+                    <img
+                        src="{{ asset('storage/' . $product->image) }}"
+                        alt="{{ $product->name }}"
+                    >
+                @else
+                    <div style="position:relative; z-index:1; color:#827b75; text-align:center;">
+                        <p style="font-family:'Instrument Serif',serif; font-size:30px;">
+                            {{ $product->name }}
+                        </p>
+                        <p style="font-size:11px;">Product image unavailable</p>
+                    </div>
+                @endif
+            </div>
 
-                <img
-                    src="{{ asset('storage/' . $product->image) }}"
-                    alt="{{ $product->name }}"
-                >
-
+            <div class="image-caption">
+                <span>Ali Africa Selection</span>
+                <span>01 / Product Detail</span>
             </div>
 
         </div>
-
 
         <!-- PRODUCT DETAILS -->
 
         <div class="details">
 
-        <span class="category">
-            {{ $product->category->name }}
-        </span>
-
+            <div class="eyebrow">
+                {{ $product->category?->name ?? 'Our Selection' }}
+            </div>
 
             <h1 class="product-name">
                 {{ $product->name }}
             </h1>
 
+            @if ($product->description)
+                <p class="description">
+                    {{ $product->description }}
+                </p>
+            @endif
 
-            <p class="description">
-                {{ $product->description }}
-            </p>
+            <!-- PRICE -->
 
-
-            <div class="price-box">
-
-                <div class="price-label">
-                    Price
-                </div>
+            <div class="price-section">
+                <div class="price-label">Our Price</div>
 
                 <div class="price">
-                    TZS {{ number_format($product->price, 2) }}
+                    <span class="currency">TZS</span>{{ number_format($product->price, 2) }}
+                </div>
+            </div>
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="product-meta">
+
+                <div>
+                    <span class="meta-label">Size / Volume</span>
+
+                    <span class="meta-value">
+                        {{ $product->size_volume ?: 'Not specified' }}
+                    </span>
+                </div>
+
+                <div>
+                    <span class="meta-label">Collection</span>
+
+                    <span class="meta-value">
+                        {{ $product->category?->name ?? 'Ali Africa' }}
+                    </span>
                 </div>
 
             </div>
 
-
-            <div class="meta">
-
-                <div class="meta-item">
-
-                <span class="meta-label">
-                    Size / Volume
-                </span>
-
-                    <span class="meta-value">
-                    {{ $product->size_volume ?: 'Not specified' }}
-                </span>
-
-                </div>
-
-
-                <div class="meta-item">
-
-                <span class="meta-label">
-                    Product Status
-                </span>
-
-                    <span class="meta-value">
-
-                    {{ $product->is_active ? 'Active' : 'Inactive' }}
-
-                </span>
-
-                </div>
-
-            </div>
-
+            <!-- AVAILABILITY AND CART -->
 
             @if ($product->is_available)
 
                 <div class="availability">
-
                     <span class="availability-dot"></span>
-
-                    <span>
-                    In Stock & Available
-                </span>
-
+                    <span>Available to order</span>
                 </div>
-
 
                 <form
                     action="{{ route('cart.add', $product) }}"
                     method="POST"
                     class="cart-form"
                 >
-
                     @csrf
 
-                    <label
-                        for="quantity"
-                        class="quantity-label"
-                    >
-                        Quantity
+                    <label for="quantity" class="quantity-heading">
+                        Select quantity
                     </label>
 
+                    <div class="purchase-controls">
 
-                    <div class="quantity-control">
+                        <div class="quantity-control">
 
-                        <button
-                            type="button"
-                            onclick="decreaseQuantity()"
-                        >
-                            −
-                        </button>
+                            <button
+                                type="button"
+                                onclick="changeQuantity(-1)"
+                                aria-label="Decrease quantity"
+                            >
+                                −
+                            </button>
 
-                        <input
-                            type="number"
-                            id="quantity"
-                            name="quantity"
-                            value="1"
-                            min="1"
-                            readonly
-                        >
+                            <input
+                                type="number"
+                                id="quantity"
+                                name="quantity"
+                                value="{{ old('quantity', 1) }}"
+                                min="1"
+                                max="99"
+                                readonly
+                            >
 
-                        <button
-                            type="button"
-                            onclick="increaseQuantity()"
-                        >
-                            +
+                            <button
+                                type="button"
+                                onclick="changeQuantity(1)"
+                                aria-label="Increase quantity"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                        <button type="submit" class="add-button">
+                            Add to Cart →
                         </button>
 
                     </div>
-
-
-                    <button
-                        type="submit"
-                        class="add-button"
-                    >
-                        Add to Cart
-                    </button>
 
                 </form>
 
             @else
 
                 <div class="availability unavailable">
-
                     <span class="availability-dot"></span>
-
-                    <span>
-                    Currently unavailable
-                </span>
-
+                    <span>Currently unavailable</span>
                 </div>
 
-
                 <div class="unavailable-box">
-
-                    This product is currently unavailable
-                    for purchase.
-
+                    This product is currently unavailable for purchase.
+                    Please explore our other selections.
                 </div>
 
             @endif
 
+            <!-- SERVICE INFORMATION -->
 
-            <a
-                href="{{ route('home') }}"
-                class="back-link"
-            >
-                ← Continue Shopping
+            <div class="service-note">
+                <div class="service-mark">↗</div>
+
+                <div>
+                    <strong>Delivery arranged by Ali Africa</strong>
+                    <p>
+                        Your order will be coordinated by our team.
+                        Delivery details are provided during checkout.
+                    </p>
+                </div>
+            </div>
+
+            <a href="{{ route('home') }}" class="bottom-link">
+                ← Explore more selections
             </a>
 
         </div>
 
+    </section>
+
+    <div class="responsible-note">
+        Please enjoy responsibly. Alcohol products are intended for adults aged 18 and above.
     </div>
-    ```
 
 </main>
 
 <script>
-
-    function increaseQuantity() {
-
+    function changeQuantity(amount) {
         const input = document.getElementById('quantity');
 
-        input.value = parseInt(input.value) + 1;
+        const current = parseInt(input.value, 10) || 1;
+        const next = current + amount;
 
-    }
-
-
-    function decreaseQuantity() {
-
-        const input = document.getElementById('quantity');
-
-        const current = parseInt(input.value);
-
-        if (current > 1) {
-            input.value = current - 1;
+        if (next >= 1 && next <= 99) {
+            input.value = next;
         }
-
     }
-
 </script>
 
 </body>

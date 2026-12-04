@@ -2,1179 +2,676 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Orders | Ali Africa Admin</title>
+    <title>Orders — Ali Africa Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
-
-        * {
-            box-sizing: border-box;
+        :root {
+            --ink: #24211f;
+            --muted: #77716c;
+            --paper: #f3f0e9;
+            --white: #fffefa;
+            --line: #e4ded5;
+            --rule: #d9d1c7;
+            --wine: #642b35;
+            --wine-dark: #411b24;
+            --amber: #b47b3c;
+            --amber-ink: #8a5a26;
+            --sage: #4a6b52;
+            --red: #a43c3c;
+            --soft-amber: #f3ead9;
+            --soft-wine: #eee4e2;
+            --soft-sage: #e8ede4;
+            --soft-red: #f3e4e2;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f3f6f4;
-            color: #17221d;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        button,
-        input {
-            font-family: inherit;
-        }
+        a { color: inherit; text-decoration: none; }
+        button, input { font-family: inherit; }
 
-        a {
-            color: inherit;
-        }
-
-        /* =========================================
-           LAYOUT
-        ========================================= */
-
-        .page {
-            min-height: 100vh;
-        }
-
-        .container {
-            width: min(1250px, 92%);
-            margin: auto;
-            padding: 35px 0 70px;
-        }
-
-        /* =========================================
-           HEADER
-        ========================================= */
-
-        .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e1e8e4;
+        /* ADMIN HEADER */
+        .admin-header {
             position: sticky;
             top: 0;
             z-index: 100;
+            background: rgba(243, 240, 233, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
         }
 
-        .topbar-inner {
-            width: min(1250px, 92%);
-            min-height: 76px;
+        .admin-header-inner {
+            max-width: 1440px;
+            min-height: 78px;
             margin: auto;
-
+            padding: 0 5.5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
-
-        .brand-icon {
-            width: 44px;
-            height: 44px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 13px;
-
-            background: #176b4d;
-            color: white;
-
-            font-size: 20px;
-            font-weight: 800;
-        }
-
-        .brand-title {
-            margin: 0;
-            font-size: 19px;
-            font-weight: 800;
-            color: #176b4d;
-        }
-
-        .brand-subtitle {
-            margin: 3px 0 0;
-            color: #87918c;
-            font-size: 11px;
-        }
-
-        .logout {
-            border: 1px solid #ead4d4;
-            background: #fff8f8;
-            color: #b42318;
-
-            padding: 10px 16px;
-
-            border-radius: 10px;
-
-            font-weight: 700;
-            font-size: 13px;
-
-            cursor: pointer;
-
-            transition: 0.2s ease;
-        }
-
-        .logout:hover {
-            background: #fdecec;
-        }
-
-        /* =========================================
-           PAGE INTRO
-        ========================================= */
-
-        .page-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-
-            gap: 25px;
-
-            margin-bottom: 30px;
-        }
-
-        .page-header h1 {
-            margin: 0 0 7px;
-
-            font-size: 34px;
-            letter-spacing: -1px;
-        }
-
-        .page-header p {
-            margin: 0;
-
-            color: #6d7772;
-            font-size: 14px;
-        }
-
-        .date-label {
-            color: #87918c;
-            font-size: 13px;
-            white-space: nowrap;
-        }
-
-        /* =========================================
-           STATISTICS
-        ========================================= */
-
-        .stats {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, minmax(0, 1fr));
-
-            gap: 16px;
-
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: #ffffff;
-
-            border: 1px solid #e1e8e4;
-            border-radius: 16px;
-
-            padding: 20px;
-
-            position: relative;
-            overflow: hidden;
-
-            box-shadow:
-                0 5px 20px rgba(23, 34, 29, 0.035);
-        }
-
-        .stat-card::after {
-            content: "";
-
-            position: absolute;
-
-            width: 65px;
-            height: 65px;
-
-            right: -20px;
-            top: -20px;
-
-            border-radius: 50%;
-
-            background: #edf5f1;
-        }
-
-        .stat-label {
-            color: #87918c;
-
-            font-size: 11px;
-            font-weight: 800;
-
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .stat-value {
-            margin-top: 9px;
-
-            font-size: 27px;
-            font-weight: 800;
-
-            color: #17221d;
-        }
-
-        .stat-description {
-            margin-top: 5px;
-
-            color: #6d7772;
-            font-size: 12px;
-        }
-
-        .stat-green .stat-value {
-            color: #176b4d;
-        }
-
-        .stat-orange .stat-value {
-            color: #b77900;
-        }
-
-        .stat-blue .stat-value {
-            color: #2365ad;
-        }
-
-        /* =========================================
-           TOOLBAR
-        ========================================= */
-
-        .toolbar {
-            background: #ffffff;
-
-            border: 1px solid #e1e8e4;
-            border-radius: 16px;
-
-            padding: 15px 18px;
-
-            margin-bottom: 18px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 15px;
-        }
-
-        .toolbar-title {
-            margin: 0;
-
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .toolbar-count {
-            margin-left: 7px;
-
-            padding: 4px 8px;
-
-            border-radius: 999px;
-
-            background: #edf5f1;
-            color: #176b4d;
-
-            font-size: 11px;
-            font-weight: 800;
-        }
-
-        .search {
-            width: 240px;
-
-            padding: 10px 13px;
-
-            border: 1px solid #dce4df;
-            border-radius: 9px;
-
-            background: #fafcfb;
-
-            outline: none;
-
-            font-size: 13px;
-        }
-
-        .search:focus {
-            border-color: #176b4d;
-            background: white;
-        }
-
-        /* =========================================
-           ALERTS
-        ========================================= */
-
-        .alert {
-            padding: 14px 17px;
-
-            border-radius: 12px;
-
-            margin-bottom: 18px;
-
-            font-size: 14px;
-        }
-
-        .alert-success {
-            background: #edf8f2;
-            border: 1px solid #c8e8d6;
-            color: #176b4d;
-        }
-
-        .alert-error {
-            background: #fff1ef;
-            border: 1px solid #f0c8c3;
-            color: #b42318;
-        }
-
-        /* =========================================
-           ORDER LIST
-        ========================================= */
-
-        .orders {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-        }
-
-        .order-card {
-            background: #ffffff;
-
-            border: 1px solid #e1e8e4;
-            border-radius: 16px;
-
-            overflow: hidden;
-
-            transition:
-                0.2s ease;
-
-            box-shadow:
-                0 4px 18px rgba(23, 34, 29, 0.025);
-        }
-
-        .order-card:hover {
-            border-color: #cbdad2;
-
-            transform: translateY(-1px);
-
-            box-shadow:
-                0 10px 28px rgba(23, 34, 29, 0.06);
-        }
-
-        /* =========================================
-           ORDER MAIN
-        ========================================= */
-
-        .order-main {
-            padding: 20px;
-
-            display: grid;
-
-            grid-template-columns:
-                1.5fr
-                1fr
-                1fr
-                0.8fr
-                auto;
-
-            align-items: center;
-
             gap: 20px;
         }
 
-        .order-reference {
-            margin: 0 0 7px;
-
-            font-size: 15px;
-            font-weight: 800;
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
 
-        .customer {
-            color: #6d7772;
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--wine);
+            color: white;
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            letter-spacing: -.5px;
+        }
 
+        .admin-brand-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 21px;
+            line-height: 1;
+            letter-spacing: -.3px;
+        }
+
+        .admin-brand-caption {
+            color: var(--wine);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .logout-btn {
+            border: 1px solid var(--rule);
+            background: transparent;
+            color: var(--ink);
+            padding: 11px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .logout-btn:hover {
+            background: var(--wine);
+            border-color: var(--wine);
+            color: white;
+        }
+
+        /* PAGE */
+        .admin-container {
+            max-width: 1440px;
+            margin: auto;
+            padding: 55px 5.5% 100px;
+        }
+
+        .section-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-kicker {
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-number {
+            color: #a49b91;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(42px, 5vw, 60px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -.8px;
+            margin-bottom: 14px;
+        }
+
+        .page-header h1 em {
+            color: var(--wine);
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .page-header p {
+            max-width: 520px;
+            color: var(--muted);
             font-size: 13px;
+            line-height: 1.8;
         }
 
-        .customer strong {
-            color: #303b36;
+        .date-label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding-bottom: 4px;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--rule);
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            padding: 26px 24px 24px;
+            border-right: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .stat-card:last-child { border-right: none; }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-family: 'Instrument Serif', serif;
+            font-size: 46px;
+            line-height: 1;
+            margin: 14px 0 8px;
+            color: var(--ink);
+            letter-spacing: -1px;
+        }
+
+        .stat-description {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .stat-orange .stat-value { color: var(--amber-ink); }
+        .stat-wine .stat-value { color: var(--wine); }
+        .stat-sage .stat-value { color: var(--sage); }
+
+        /* ALERTS */
+        .alert {
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            font-size: 12px;
+            line-height: 1.6;
+            border-left: 3px solid;
+        }
+
+        .alert strong { font-weight: 700; }
+
+        .alert-success {
+            background: var(--soft-sage);
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .alert-error {
+            background: var(--soft-red);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* TOOLBAR */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .toolbar-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .toolbar-count {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            margin-left: 8px;
+            background: var(--soft-wine);
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            vertical-align: middle;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .search {
+            width: 260px;
+            padding: 11px 14px;
+            background: var(--white);
+            border: 1px solid var(--rule);
+            color: var(--ink);
+            font-size: 12px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .search:focus {
+            border-color: var(--wine);
+            box-shadow: 0 0 0 3px rgba(100, 43, 53, .08);
+        }
+
+        /* ORDER LIST */
+        .orders {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--rule);
+        }
+
+        .order-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.1fr 1.1fr auto;
+            gap: 22px;
+            align-items: center;
+            padding: 22px 8px;
+            border-bottom: 1px solid var(--rule);
+            transition: background .2s, padding .2s;
+        }
+
+        .order-row:hover {
+            background: rgba(255, 254, 250, .55);
+            padding-left: 16px;
+        }
+
+        .order-ref {
+            font-family: 'Instrument Serif', serif;
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+
+        .order-customer {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .order-customer strong {
+            color: var(--ink);
+            font-weight: 600;
         }
 
         .info-label {
             display: block;
-
-            margin-bottom: 6px;
-
-            color: #9aa39f;
-
-            font-size: 10px;
-            font-weight: 800;
-
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
             text-transform: uppercase;
-
-            letter-spacing: 0.5px;
+            margin-bottom: 7px;
         }
 
         .info-value {
-            color: #303b36;
-
-            font-size: 13px;
+            color: var(--ink);
+            font-size: 12px;
             line-height: 1.4;
         }
 
-        .total {
-            color: #176b4d;
-
-            font-weight: 800;
-            font-size: 14px;
+        .total-amount {
+            font-family: 'Instrument Serif', serif;
+            font-size: 18px;
+            color: var(--wine);
+            line-height: 1;
         }
 
-        /* =========================================
-           STATUS
-        ========================================= */
-
+        /* STATUS */
         .status {
-
             display: inline-flex;
-
             align-items: center;
-
             gap: 7px;
-
-            padding: 7px 10px;
-
-            border-radius: 999px;
-
-            font-size: 11px;
-
-            font-weight: 800;
-
+            padding: 6px 10px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
             white-space: nowrap;
         }
 
-        .dot {
-            width: 7px;
-            height: 7px;
-
+        .status .dot {
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
         }
 
-        .pending {
-            background: #fff5d9;
-            color: #896300;
-        }
+        .status-pending { background: var(--soft-amber); color: var(--amber-ink); }
+        .status-pending .dot { background: var(--amber); }
 
-        .pending .dot {
-            background: #d99b00;
-        }
+        .status-confirmed { background: var(--soft-wine); color: var(--wine); }
+        .status-confirmed .dot { background: var(--wine); }
 
-        .confirmed {
-            background: #e6f5f8;
-            color: #126171;
-        }
+        .status-out { background: var(--paper); color: var(--ink); border: 1px solid var(--rule); }
+        .status-out .dot { background: var(--wine); }
 
-        .confirmed .dot {
-            background: #1591aa;
-        }
+        .status-delivered { background: var(--soft-sage); color: var(--sage); }
+        .status-delivered .dot { background: var(--sage); }
 
-        .out {
-            background: #e7f0ff;
-            color: #1856a0;
-        }
+        .status-cancelled, .status-failed { background: var(--soft-red); color: var(--red); }
+        .status-cancelled .dot, .status-failed .dot { background: var(--red); }
 
-        .out .dot {
-            background: #3178d4;
-        }
-
-        .delivered {
-            background: #e8f7ee;
-            color: #176b4d;
-        }
-
-        .delivered .dot {
-            background: #239563;
-        }
-
-        .cancelled {
-            background: #fdecec;
-            color: #b42318;
-        }
-
-        .cancelled .dot {
-            background: #d33b30;
-        }
-
-        .failed {
-            background: #f1eeee;
-            color: #6b3434;
-        }
-
-        .failed .dot {
-            background: #914646;
-        }
-
-        /* =========================================
-           VIEW BUTTON
-        ========================================= */
-
+        /* VIEW BUTTON */
         .view-button {
             display: inline-flex;
-
             align-items: center;
-            justify-content: center;
-
-            gap: 6px;
-
-            padding: 9px 13px;
-
-            border-radius: 9px;
-
-            background: #176b4d;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--wine);
             color: white;
-
-            text-decoration: none;
-
-            font-size: 12px;
+            font-size: 10px;
             font-weight: 700;
-
+            letter-spacing: 1px;
+            text-transform: uppercase;
             white-space: nowrap;
-
-            transition: 0.2s ease;
+            transition: background .2s;
         }
 
-        .view-button:hover {
-            background: #0f5138;
+        .view-button:hover { background: var(--wine-dark); }
+
+        .order-meta {
+            grid-column: 1 / -1;
+            padding-top: 14px;
+            margin-top: 8px;
+            border-top: 1px dashed var(--line);
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        /* =========================================
-           FOOTER
-        ========================================= */
-
-        .order-footer {
-            padding: 11px 20px;
-
-            background: #fafcfb;
-
-            border-top: 1px solid #edf1ee;
-
-            color: #87918c;
-
-            font-size: 11px;
-        }
-
-        /* =========================================
-           EMPTY
-        ========================================= */
-
+        /* EMPTY */
         .empty {
-            background: white;
-
-            border: 1px solid #e1e8e4;
-
-            border-radius: 17px;
-
-            padding: 65px 25px;
-
+            padding: 80px 30px;
+            background: var(--white);
+            border: 1px solid var(--line);
             text-align: center;
         }
 
         .empty-icon {
-            width: 70px;
-            height: 70px;
-
-            margin: 0 auto 17px;
-
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 22px;
+            border: 1px solid var(--line);
             border-radius: 50%;
-
-            background: #edf5f1;
-            color: #176b4d;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
-            font-size: 28px;
+            color: var(--wine);
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
         }
 
         .empty h2 {
-            margin: 0 0 8px;
-
-            font-size: 20px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 10px;
         }
 
         .empty p {
-            margin: 0;
-
-            color: #6d7772;
-
-            font-size: 13px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
         }
 
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
-
-        @media (max-width: 1050px) {
-
-            .stats {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .order-row {
+                grid-template-columns: 1.8fr 1fr 1fr auto;
             }
-
-            .order-main {
-                grid-template-columns:
-                    1.5fr
-                    1fr
-                    1fr
-                    auto;
-            }
-
-            .order-status {
-                grid-column: 4;
-                grid-row: 1;
-            }
-
-            .order-action {
-                grid-column: 4;
-            }
-
+            .order-status-cell { grid-column: 4; grid-row: 1; justify-self: end; }
         }
 
-        @media (max-width: 800px) {
-
-            .order-main {
-                grid-template-columns:
-                    1fr 1fr;
-            }
-
-            .order-status {
-                grid-column: 2;
-                grid-row: 1;
-                justify-self: end;
-            }
-
-            .order-action {
-                grid-column: 1 / -1;
-            }
-
-            .view-button {
-                width: 100%;
-            }
-
-            .toolbar {
-                align-items: stretch;
-                flex-direction: column;
-            }
-
-            .search {
-                width: 100%;
-            }
-
+        @media (max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat-card:nth-child(2) { border-right: none; }
         }
 
-        @media (max-width: 550px) {
+        @media (max-width: 760px) {
+            .admin-header-inner { min-height: 70px; padding: 0 20px; }
+            .admin-brand-name { font-size: 19px; }
+            .admin-brand-caption { font-size: 7px; letter-spacing: 2px; }
+            .brand-mark { width: 36px; height: 36px; font-size: 18px; }
 
-            .container {
-                width: 92%;
-                padding-top: 25px;
+            .admin-container { padding: 40px 20px 65px; }
+
+            .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .page-header h1 { font-size: 40px; }
+
+            .order-row {
+                grid-template-columns: 1fr auto;
+                gap: 14px;
+                padding: 20px 4px;
             }
+            .order-row:hover { padding-left: 4px; }
 
-            .topbar-inner {
-                width: 92%;
-            }
+            .order-row > .order-total-cell,
+            .order-row > .order-status-cell,
+            .order-row > .order-action-cell { grid-column: auto; grid-row: auto; justify-self: start; }
 
-            .brand-subtitle {
-                display: none;
-            }
+            .view-button { width: 100%; justify-content: center; }
 
-            .brand-title {
-                font-size: 17px;
-            }
-
-            .logout {
-                padding: 9px 11px;
-            }
-
-            .page-header {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .page-header h1 {
-                font-size: 28px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .order-main {
-                grid-template-columns: 1fr;
-                gap: 17px;
-            }
-
-            .order-status {
-                grid-column: auto;
-                grid-row: auto;
-                justify-self: start;
-            }
-
-            .order-action {
-                grid-column: auto;
-            }
-
+            .toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+            .search { width: 100%; }
         }
 
+        @media (max-width: 500px) {
+            .stats { grid-template-columns: 1fr; }
+            .stat-card { border-right: none; }
+        }
     </style>
-
 </head>
-
 
 <body>
 
-<div class="page">
+<header class="admin-header">
+    <div class="admin-header-inner">
 
-
-    <!-- =========================================
-         HEADER
-    ========================================== -->
-
-    <header class="topbar">
-
-        <div class="topbar-inner">
-
-            <div class="brand">
-
-                <div class="brand-icon">
-                    A
-                </div>
-
-                <div>
-
-                    <p class="brand-title">
-                        Ali Africa
-                    </p>
-
-                    <p class="brand-subtitle">
-                        Admin Dashboard
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <form
-                action="{{ route('admin.logout') }}"
-                method="POST"
-            >
-
-                @csrf
-
-                <button
-                    type="submit"
-                    class="logout"
-                >
-                    Logout
-                </button>
-
-            </form>
-
-        </div>
-
-    </header>
-
-
-    <!-- =========================================
-         MAIN
-    ========================================== -->
-
-    <main class="container">
-
-
-        <!-- PAGE HEADER -->
-
-        <div class="page-header">
-
+        <div class="admin-brand">
+            <div class="brand-mark">A</div>
             <div>
-
-                <h1>
-                    Orders
-                </h1>
-
-                <p>
-                    Track, review and manage customer orders.
-                </p>
-
+                <p class="admin-brand-name">Ali Africa</p>
+                <p class="admin-brand-caption">Admin Dashboard</p>
             </div>
-
-
-            <div class="date-label">
-
-                {{ now()->format('l, d F Y') }}
-
-            </div>
-
         </div>
 
+        <form action="{{ route('admin.logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-btn">Sign out</button>
+        </form>
 
-        <!-- =========================================
-             STATISTICS
-        ========================================== -->
+    </div>
+</header>
 
-        @php
+<main class="admin-container">
 
-            $totalOrders = $orders->count();
+    <div class="section-topline">
+        <p class="section-kicker">Overview</p>
+        <span class="section-number">01 / ORDERS</span>
+    </div>
 
-            $pendingOrders = $orders
-                ->where('status', 'PENDING')
-                ->count();
+    <div class="page-header">
+        <div>
+            <h1>Orders <em>overview.</em></h1>
+            <p>Track, review and manage customer orders.</p>
+        </div>
+        <div class="date-label">{{ now()->format('l, d F Y') }}</div>
+    </div>
 
-            $confirmedOrders = $orders
-                ->where('status', 'CONFIRMED')
-                ->count();
+    @php
+        $totalOrders = $orders->count();
+        $pendingOrders = $orders->where('status', 'PENDING')->count();
+        $confirmedOrders = $orders->where('status', 'CONFIRMED')->count();
+        $deliveredOrders = $orders->where('status', 'DELIVERED')->count();
+    @endphp
 
-            $deliveredOrders = $orders
-                ->where('status', 'DELIVERED')
-                ->count();
-
-        @endphp
-
-
-        <section class="stats">
-
-
-            <div class="stat-card">
-
-                <div class="stat-label">
-                    Total Orders
-                </div>
-
-                <div class="stat-value">
-                    {{ $totalOrders }}
-                </div>
-
-                <div class="stat-description">
-                    All customer orders
-                </div>
-
-            </div>
-
-
-            <div class="stat-card stat-orange">
-
-                <div class="stat-label">
-                    Pending
-                </div>
-
-                <div class="stat-value">
-                    {{ $pendingOrders }}
-                </div>
-
-                <div class="stat-description">
-                    Awaiting confirmation
-                </div>
-
-            </div>
-
-
-            <div class="stat-card stat-blue">
-
-                <div class="stat-label">
-                    Confirmed
-                </div>
-
-                <div class="stat-value">
-                    {{ $confirmedOrders }}
-                </div>
-
-                <div class="stat-description">
-                    Ready for delivery
-                </div>
-
-            </div>
-
-
-            <div class="stat-card stat-green">
-
-                <div class="stat-label">
-                    Delivered
-                </div>
-
-                <div class="stat-value">
-                    {{ $deliveredOrders }}
-                </div>
-
-                <div class="stat-description">
-                    Successfully completed
-                </div>
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =========================================
-             ALERTS
-        ========================================== -->
-
-        @if(session('success'))
-
-            <div class="alert alert-success">
-
-                ✓
-
-                <strong>
-                    {{ session('success') }}
-                </strong>
-
-            </div>
-
-        @endif
-
-
-        @if(session('error'))
-
-            <div class="alert alert-error">
-
-                !
-
-                <strong>
-                    {{ session('error') }}
-                </strong>
-
-            </div>
-
-        @endif
-
-
-        <!-- =========================================
-             TOOLBAR
-        ========================================== -->
-
-        <div class="toolbar">
-
-            <div>
-
-                <span class="toolbar-title">
-                    Recent Orders
-                </span>
-
-                <span class="toolbar-count">
-                    {{ $totalOrders }}
-                </span>
-
-            </div>
-
-
-            <input
-                type="search"
-                class="search"
-                placeholder="Search orders..."
-            >
-
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-label">Total Orders</div>
+            <div class="stat-value">{{ $totalOrders }}</div>
+            <div class="stat-description">All customer orders</div>
         </div>
 
-
-        <!-- =========================================
-             ORDERS
-        ========================================== -->
-
-        @if($orders->count())
-
-
-            <div class="orders">
-
-
-                @foreach($orders as $order)
-
-
-                    @php
-
-                        $statusClass = match ($order->status) {
-
-                            'PENDING' => 'pending',
-
-                            'CONFIRMED' => 'confirmed',
-
-                            'OUT_FOR_DELIVERY' => 'out',
-
-                            'DELIVERED' => 'delivered',
-
-                            'CANCELLED' => 'cancelled',
-
-                            default => 'failed',
-
-                        };
-
-                    @endphp
-
-
-                    <article class="order-card">
-
-
-                        <div class="order-main">
-
-
-                            <!-- ORDER -->
-
-                            <div>
-
-                                <span class="info-label">
-                                    Order
-                                </span>
-
-                                <h2 class="order-reference">
-                                    {{ $order->order_reference }}
-                                </h2>
-
-                                <div class="customer">
-
-                                    {{ $order->customer_name }}
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- PHONE -->
-
-                            <div>
-
-                                <span class="info-label">
-                                    Customer Phone
-                                </span>
-
-                                <div class="info-value">
-
-                                    {{ $order->customer_phone }}
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- TOTAL -->
-
-                            <div>
-
-                                <span class="info-label">
-                                    Order Total
-                                </span>
-
-                                <div class="total">
-
-                                    TZS
-                                    {{ number_format($order->final_total, 2) }}
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- STATUS -->
-
-                            <div class="order-status">
-
-                                <span class="info-label">
-                                    Status
-                                </span>
-
-                                <span class="status {{ $statusClass }}">
-
-                                    <span class="dot"></span>
-
-                                    {{ str_replace('_', ' ', $order->status) }}
-
-                                </span>
-
-                            </div>
-
-
-                            <!-- ACTION -->
-
-                            <div class="order-action">
-
-                                <a
-                                    href="{{ route('admin.orders.show', $order) }}"
-                                    class="view-button"
-                                >
-
-                                    View
-
-                                    <span>
-                                        →
-                                    </span>
-
-                                </a>
-
-                            </div>
-
-
+        <div class="stat-card stat-orange">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value">{{ $pendingOrders }}</div>
+            <div class="stat-description">Awaiting confirmation</div>
+        </div>
+
+        <div class="stat-card stat-wine">
+            <div class="stat-label">Confirmed</div>
+            <div class="stat-value">{{ $confirmedOrders }}</div>
+            <div class="stat-description">Ready for delivery</div>
+        </div>
+
+        <div class="stat-card stat-sage">
+            <div class="stat-label">Delivered</div>
+            <div class="stat-value">{{ $deliveredOrders }}</div>
+            <div class="stat-description">Successfully completed</div>
+        </div>
+    </section>
+
+    @if(session('success'))
+        <div class="alert alert-success">
+            ✓ &nbsp;<strong>{{ session('success') }}</strong>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-error">
+            ! &nbsp;<strong>{{ session('error') }}</strong>
+        </div>
+    @endif
+
+    <div class="toolbar">
+        <div class="toolbar-title">
+            Recent Orders
+            <span class="toolbar-count">{{ $totalOrders }}</span>
+        </div>
+
+        <input type="search" class="search" placeholder="Search orders...">
+    </div>
+
+    @if($orders->count())
+
+        <div class="orders">
+            @foreach($orders as $order)
+
+                @php
+                    $statusClass = match ($order->status) {
+                        'PENDING' => 'pending',
+                        'CONFIRMED' => 'confirmed',
+                        'OUT_FOR_DELIVERY' => 'out',
+                        'DELIVERED' => 'delivered',
+                        'CANCELLED' => 'cancelled',
+                        default => 'failed',
+                    };
+                @endphp
+
+                <article class="order-row">
+
+                    <div>
+                        <h2 class="order-ref">{{ $order->order_reference }}</h2>
+                        <div class="order-customer">
+                            <strong>{{ $order->customer_name }}</strong>
                         </div>
+                    </div>
 
+                    <div>
+                        <span class="info-label">Phone</span>
+                        <div class="info-value">{{ $order->customer_phone }}</div>
+                    </div>
 
-                        <!-- ORDER FOOTER -->
-
-                        <div class="order-footer">
-
-                            Order placed on
-
-                            {{ $order->created_at->format('d M Y, H:i') }}
-
-                            ·
-
-                            {{ $order->items->sum('quantity') }}
-                            item(s)
-
+                    <div class="order-total-cell">
+                        <span class="info-label">Total</span>
+                        <div class="total-amount">
+                            TZS {{ number_format($order->final_total, 2) }}
                         </div>
+                    </div>
 
+                    <div class="order-status-cell">
+                        <span class="info-label">Status</span>
+                        <span class="status status-{{ $statusClass }}">
+                            <span class="dot"></span>
+                            {{ str_replace('_', ' ', $order->status) }}
+                        </span>
+                    </div>
 
-                    </article>
+                    <div class="order-action-cell">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="view-button">
+                            View <span>→</span>
+                        </a>
+                    </div>
 
+                    <div class="order-meta">
+                        Placed {{ $order->created_at->format('d M Y, H:i') }}
+                        · {{ $order->items->sum('quantity') }} item(s)
+                    </div>
 
-                @endforeach
+                </article>
 
+            @endforeach
+        </div>
 
-            </div>
+    @else
 
+        <div class="empty">
+            <div class="empty-icon">↗</div>
+            <h2>No orders yet.</h2>
+            <p>
+                Customer orders will appear here once customers
+                place their first order.
+            </p>
+        </div>
 
-        @else
+    @endif
 
-
-            <div class="empty">
-
-                <div class="empty-icon">
-                    🛍
-                </div>
-
-                <h2>
-                    No orders yet
-                </h2>
-
-                <p>
-                    Customer orders will appear here once customers
-                    place their first order.
-                </p>
-
-            </div>
-
-
-        @endif
-
-
-    </main>
-
-</div>
+</main>
 
 </body>
-
 </html>
-```

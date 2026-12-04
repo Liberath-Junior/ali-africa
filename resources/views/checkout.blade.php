@@ -1,1109 +1,797 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    ```
-    <title>Checkout - Ali Africa</title>
+    <title>Checkout — Ali Africa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --ink: #24211f;
+            --muted: #77716c;
+            --paper: #f3f0e9;
+            --white: #fffefa;
+            --line: #e4ded5;
+            --wine: #642b35;
+            --wine-dark: #411b24;
+            --amber: #b47b3c;
+            --stone: #ebe7df;
+            --red: #a43c3c;
+            --red-soft: #f3e4e2;
+        }
+
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7f5;
-            color: #17221d;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a {
-            color: inherit;
-        }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+        img { display: block; max-width: 100%; }
 
-        button,
-        input,
-        textarea {
-            font-family: inherit;
-        }
-
-        /* ========================================
-           PAGE
-        ======================================== */
-
-        .page {
-            min-height: 100vh;
-        }
-
-        /* ========================================
-           HEADER
-        ======================================== */
-
-        .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8e4;
-            padding: 18px 5%;
-        }
-
-        .topbar-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-
+        /* ANNOUNCEMENT */
+        .announcement {
+            min-height: 34px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
+            padding: 7px 15px;
+            background: var(--wine-dark);
+            color: #f7eee8;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
 
-            gap: 20px;
+        /* HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(243, 240, 233, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
+        }
+
+        .header-inner {
+            max-width: 1440px;
+            min-height: 83px;
+            margin: auto;
+            padding: 0 5.5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
         }
 
         .brand {
-            text-decoration: none;
-            font-size: 24px;
-            font-weight: 800;
-            color: #176b4d;
-            letter-spacing: -0.5px;
+            width: fit-content;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
         }
 
-        .secure-label {
-            color: #6d7772;
-            font-size: 14px;
+        .brand-name {
+            font-family: 'Instrument Serif', serif;
+            font-size: 31px;
+            letter-spacing: -.7px;
         }
 
-        /* ========================================
-           MAIN CONTAINER
-        ======================================== */
+        .brand-caption {
+            margin-top: 5px;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--wine);
+        }
 
-        .container {
-            width: min(1200px, 92%);
-            margin: 0 auto;
-            padding: 40px 0 70px;
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .navigation a {
+            color: #514a45;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color .2s ease;
+        }
+
+        .navigation a:hover { color: var(--wine); }
+
+        .header-actions { display: flex; justify-content: flex-end; }
+
+        .cart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 17px;
+            border: 1px solid #cfc5ba;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .cart-link:hover {
+            background: var(--wine);
+            border-color: var(--wine);
+            color: white;
+        }
+
+        .cart-symbol { font-size: 16px; }
+
+        /* PAGE */
+        .page {
+            max-width: 1440px;
+            margin: auto;
+            padding: 55px 5.5% 100px;
         }
 
         .back-link {
             display: inline-flex;
             align-items: center;
-
-            gap: 8px;
-
-            color: #6d7772;
-            text-decoration: none;
-
-            font-size: 14px;
-            font-weight: 600;
-
-            margin-bottom: 25px;
-
-            transition: color 0.2s ease;
+            gap: 10px;
+            margin-bottom: 32px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color .2s;
         }
 
-        .back-link:hover {
-            color: #176b4d;
+        .back-link:hover { color: var(--wine); }
+
+        .section-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
         }
 
-        /* ========================================
-           PAGE HEADING
-        ======================================== */
-
-        .heading {
-            margin-bottom: 30px;
+        .section-kicker {
+            color: var(--wine);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .heading h1 {
-            margin: 0 0 8px;
-
-            font-size: 36px;
-            line-height: 1.2;
-
-            letter-spacing: -1px;
+        .section-number {
+            color: #a49b91;
+            font-size: 10px;
+            letter-spacing: 1px;
         }
 
-        .heading p {
-            margin: 0;
+        .page-heading { margin-bottom: 45px; }
 
-            color: #6d7772;
-            font-size: 15px;
-            line-height: 1.6;
+        .page-heading h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(42px, 5vw, 62px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -.8px;
+            margin-bottom: 14px;
         }
 
-        /* ========================================
-           CHECKOUT LAYOUT
-        ======================================== */
+        .page-heading h1 em {
+            color: var(--wine);
+            font-weight: 400;
+        }
 
+        .page-heading p {
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CHECKOUT LAYOUT */
         .checkout-layout {
             display: grid;
-
-            grid-template-columns:
-            minmax(0, 1.5fr)
-            minmax(320px, 0.9fr);
-
-            gap: 25px;
-
+            grid-template-columns: minmax(0, 1fr) 400px;
+            gap: 30px;
             align-items: start;
         }
 
-        /* ========================================
-           CARDS
-        ======================================== */
-
-        .card {
-            background: #ffffff;
-
-            border: 1px solid #e2e8e4;
-            border-radius: 18px;
-
-            padding: 28px;
-
-            box-shadow:
-                0 8px 25px rgba(23, 34, 29, 0.04);
+        .checkout-col {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
         }
 
-        .card + .card {
-            margin-top: 20px;
+        /* CARDS */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            padding: 32px;
         }
 
         .card-title {
-            margin: 0 0 6px;
-
-            font-size: 21px;
-            line-height: 1.3;
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            line-height: 1.1;
         }
 
         .card-description {
-            margin: 0 0 25px;
-
-            color: #6d7772;
-
-            font-size: 14px;
-            line-height: 1.6;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 26px;
+            max-width: 480px;
         }
 
-        /* ========================================
-           ERROR SUMMARY
-        ======================================== */
-
+        /* ERROR SUMMARY */
         .error-summary {
-            background: #fff1ef;
-
-            border: 1px solid #f0c8c3;
-            border-radius: 12px;
-
-            color: #c0392b;
-
-            padding: 15px 18px;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
+            padding: 18px 20px;
+            background: var(--red-soft);
+            border-left: 3px solid var(--red);
+            color: var(--red);
+            font-size: 12px;
+            line-height: 1.7;
         }
 
         .error-summary strong {
             display: block;
             margin-bottom: 8px;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
         }
 
         .error-summary ul {
+            padding-left: 18px;
             margin: 0;
-            padding-left: 20px;
         }
 
-        .error-summary li {
-            margin-bottom: 4px;
-        }
+        /* FIELDS */
+        .field { margin-bottom: 22px; }
 
-        .field-error {
-            color: #c0392b;
-
-            font-size: 13px;
-
-            margin-top: 7px;
-        }
-
-        /* ========================================
-           FORM
-        ======================================== */
-
-        .field {
-            margin-bottom: 20px;
-        }
+        .field:last-child { margin-bottom: 0; }
 
         label {
             display: block;
-
             margin-bottom: 8px;
-
-            font-size: 14px;
+            color: var(--ink);
+            font-size: 10px;
             font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
         }
 
-        .required {
-            color: #c0392b;
-        }
+        .required { color: var(--wine); }
 
         input,
         textarea {
             width: 100%;
-
-            border: 1px solid #e2e8e4;
-            border-radius: 11px;
-
-            background: #fbfcfb;
-            color: #17221d;
-
             padding: 13px 14px;
-
-            font-size: 15px;
-
+            background: var(--paper);
+            border: 1px solid #d9d1c7;
+            color: var(--ink);
+            font-size: 13px;
             outline: none;
-
-            transition:
-                border-color 0.2s ease,
-                box-shadow 0.2s ease,
-                background 0.2s ease;
+            transition: border-color .2s, box-shadow .2s, background .2s;
         }
 
-        input {
-            height: 48px;
-        }
+        input { height: 48px; }
 
         textarea {
             min-height: 110px;
-
             resize: vertical;
-
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         input::placeholder,
         textarea::placeholder {
-            color: #9aa39f;
+            color: #a49b91;
         }
 
         input:focus,
         textarea:focus {
-            background: #ffffff;
-
-            border-color: #176b4d;
-
-            box-shadow:
-                0 0 0 3px rgba(23, 107, 77, 0.10);
+            background: var(--white);
+            border-color: var(--wine);
+            box-shadow: 0 0 0 3px rgba(100, 43, 53, .08);
         }
 
         .field-hint {
-            color: #6d7772;
-
-            font-size: 12px;
-
-            line-height: 1.5;
-
-            margin-top: 6px;
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
         }
 
-        /* ========================================
-           ORDER ITEMS
-        ======================================== */
+        .field-error {
+            margin-top: 7px;
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 600;
+        }
 
+        /* ORDER ITEMS */
         .order-items {
+            border-top: 1px solid var(--line);
             margin-top: 10px;
         }
 
         .order-item {
             display: flex;
-
             align-items: center;
-
-            gap: 14px;
-
+            gap: 16px;
             padding: 16px 0;
-
-            border-bottom: 1px solid #e2e8e4;
+            border-bottom: 1px solid var(--line);
         }
 
-        .order-item:last-child {
-            border-bottom: none;
-        }
+        .order-item:last-child { border-bottom: none; }
 
-        .product-image {
+        .order-image {
             width: 68px;
             height: 68px;
-
-            border-radius: 12px;
-
-            border: 1px solid #e2e8e4;
-
-            background: #f8faf8;
-
-            object-fit: contain;
-
             flex-shrink: 0;
+            background: var(--stone);
+            object-fit: contain;
+            mix-blend-mode: multiply;
         }
 
-        .item-details {
-            flex: 1;
-
-            min-width: 0;
-        }
+        .item-details { flex: 1; min-width: 0; }
 
         .item-name {
-            margin: 0 0 6px;
-
-            font-size: 15px;
-            font-weight: 700;
-
-            line-height: 1.4;
+            margin-bottom: 5px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.15;
         }
 
         .item-meta {
-            margin: 0;
-
-            color: #6d7772;
-
-            font-size: 13px;
-            line-height: 1.5;
+            color: var(--muted);
+            font-size: 11px;
         }
 
         .item-price {
-            text-align: right;
-
-            white-space: nowrap;
-
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
+            white-space: nowrap;
+            text-align: right;
         }
 
-        /* ========================================
-           SUMMARY CARD
-        ======================================== */
-
-        .summary-card {
+        /* SUMMARY */
+        .summary {
             position: sticky;
-            top: 25px;
+            top: 110px;
+        }
+
+        .summary h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 22px;
         }
 
         .summary-row {
             display: flex;
-
             justify-content: space-between;
-
-            gap: 20px;
-
-            padding: 12px 0;
-
-            color: #6d7772;
-
-            font-size: 14px;
+            gap: 15px;
+            padding: 10px 0;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .summary-row strong {
-            color: #17221d;
+            color: var(--ink);
+            font-weight: 600;
         }
 
         .summary-row.total-row {
-            border-top: 1px solid #e2e8e4;
+            border-top: 1px solid var(--line);
+            margin-top: 6px;
+            padding-top: 18px;
+            align-items: baseline;
+        }
 
-            margin-top: 10px;
-
-            padding-top: 20px;
-
-            color: #17221d;
-
-            font-size: 20px;
-            font-weight: 800;
+        .summary-row.total-row span:first-child {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ink);
         }
 
         .summary-row.total-row strong {
-            color: #176b4d;
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            color: var(--wine);
+            font-weight: 400;
         }
-
-        /* ========================================
-           DELIVERY INFORMATION
-        ======================================== */
 
         .delivery-note {
             display: flex;
-
-            gap: 10px;
-
-            margin-top: 20px;
-
-            padding: 14px;
-
-            background: #f2f8f5;
-
-            border-radius: 11px;
-
-            color: #0f5138;
-
-            font-size: 13px;
-
-            line-height: 1.5;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 22px 0;
+            padding: 16px;
+            background: var(--paper);
+            border-left: 2px solid var(--amber);
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
         }
 
         .delivery-note-icon {
-            width: 22px;
+            flex: 0 0 22px;
             height: 22px;
-
             display: flex;
-
             align-items: center;
             justify-content: center;
-
-            flex-shrink: 0;
-
-            background: #176b4d;
-
-            color: #ffffff;
-
+            background: var(--wine);
+            color: white;
+            font-size: 11px;
             border-radius: 50%;
-
-            font-size: 12px;
-            font-weight: 700;
         }
-
-        /* ========================================
-           PLACE ORDER BUTTON
-        ======================================== */
 
         .place-order-button {
             width: 100%;
-
-            border: none;
-            border-radius: 12px;
-
-            padding: 15px 20px;
-
-            margin-top: 22px;
-
-            background: #176b4d;
-            color: #ffffff;
-
-            font-size: 16px;
+            padding: 15px;
+            border: 0;
+            background: var(--wine);
+            color: white;
+            font-size: 11px;
             font-weight: 700;
-
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
             cursor: pointer;
-
-            transition:
-                background 0.2s ease,
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
+            transition: background .2s, transform .2s;
         }
 
         .place-order-button:hover {
-            background: #0f5138;
-
+            background: var(--wine-dark);
             transform: translateY(-1px);
-
-            box-shadow:
-                0 7px 18px rgba(23, 107, 77, 0.20);
-        }
-
-        .place-order-button:active {
-            transform: translateY(0);
-        }
-
-        .place-order-button:focus-visible {
-            outline: 3px solid rgba(23, 107, 77, 0.25);
-            outline-offset: 2px;
         }
 
         .checkout-note {
-            margin: 13px 0 0;
-
+            margin-top: 14px;
             text-align: center;
-
-            color: #6d7772;
-
-            font-size: 12px;
-
-            line-height: 1.5;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
         }
 
-        /* ========================================
-           EMPTY STATE
-        ======================================== */
-
-        .empty-message {
-            padding: 30px;
-
-            background: #ffffff;
-
-            border: 1px solid #e2e8e4;
-
-            border-radius: 15px;
-
-            text-align: center;
+        /* FOOTER */
+        .footer {
+            background: #251d1d;
+            color: #f5eee7;
         }
 
-        /* ========================================
-           MOBILE
-        ======================================== */
-
-        @media (max-width: 850px) {
-
-            .checkout-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .summary-card {
-                position: static;
-            }
+        .footer-inner {
+            max-width: 1440px;
+            margin: auto;
+            padding: 40px 5.5% 25px;
         }
 
-        @media (max-width: 600px) {
-
-            .topbar {
-                padding: 16px 4%;
-            }
-
-            .container {
-                width: 92%;
-
-                padding-top: 25px;
-                padding-bottom: 50px;
-            }
-
-            .brand {
-                font-size: 21px;
-            }
-
-            .secure-label {
-                display: none;
-            }
-
-            .heading {
-                margin-bottom: 22px;
-            }
-
-            .heading h1 {
-                font-size: 29px;
-            }
-
-            .heading p {
-                font-size: 14px;
-            }
-
-            .card {
-                padding: 20px;
-
-                border-radius: 15px;
-            }
-
-            .order-item {
-                align-items: flex-start;
-            }
-
-            .product-image {
-                width: 58px;
-                height: 58px;
-            }
-
-            .item-price {
-                font-size: 13px;
-            }
-
-            .summary-row.total-row {
-                font-size: 18px;
-            }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #4a3d3a;
+            color: #aa9b91;
+            font-size: 10px;
         }
 
-        @media (max-width: 420px) {
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .checkout-layout { grid-template-columns: 1fr; }
+            .summary { position: static; }
+        }
 
-            .container {
-                width: 94%;
+        @media (max-width: 760px) {
+            .announcement { font-size: 8px; letter-spacing: 1.2px; }
+            .header-inner {
+                min-height: 70px;
+                padding: 0 20px;
+                grid-template-columns: 1fr auto;
             }
+            .brand-name { font-size: 27px; }
+            .navigation { display: none; }
+            .cart-link { padding: 10px 12px; font-size: 9px; }
 
-            .card {
-                padding: 17px;
-            }
+            .page { padding: 40px 20px 65px; }
+            .page-heading h1 { font-size: 40px; }
 
-            .heading h1 {
-                font-size: 26px;
-            }
+            .card { padding: 24px; }
+            .card-title { font-size: 24px; }
 
-            .order-item {
-                gap: 10px;
-            }
+            .order-item { align-items: flex-start; }
+            .order-image { width: 58px; height: 58px; }
 
-            .product-image {
-                width: 52px;
-                height: 52px;
-            }
-
-            .item-name {
-                font-size: 14px;
-            }
-
-            .item-meta {
-                font-size: 12px;
-            }
-
-            .item-price {
-                font-size: 12px;
-            }
+            .footer-inner { padding: 35px 20px 22px; }
+            .footer-bottom { flex-direction: column; }
         }
     </style>
-    ```
-
 </head>
 
 <body>
 
-<div class="page">
-
-    ```
-    <!-- ========================================
-         HEADER
-    ======================================== -->
-
-    <header class="topbar">
-
-        <div class="topbar-inner">
-
-            <a
-                href="{{ route('home') }}"
-                class="brand"
-            >
-                Ali Africa
-            </a>
-
-            <span class="secure-label">
-            Checkout
-        </span>
-
-        </div>
-
-    </header>
-
-
-    <!-- ========================================
-         MAIN CONTENT
-    ======================================== -->
-
-    <main class="container">
-
-        <a
-            href="{{ route('cart.index') }}"
-            class="back-link"
-        >
-            ← Back to Cart
-        </a>
-
-
-        <!-- PAGE HEADING -->
-
-        <div class="heading">
-
-            <h1>
-                Complete your order
-            </h1>
-
-            <p>
-                Enter your delivery details and review your order
-                before placing it.
-            </p>
-
-        </div>
-
-
-        <!-- ========================================
-             VALIDATION ERRORS
-        ======================================== -->
-
-        @if ($errors->any())
-
-            <div class="error-summary">
-
-                <strong>
-                    Please check the information below.
-                </strong>
-
-                <ul>
-
-                    @foreach ($errors->all() as $error)
-
-                        <li>
-                            {{ $error }}
-                        </li>
-
-                    @endforeach
-
-                </ul>
-
-            </div>
-
-        @endif
-
-
-        <!-- ========================================
-         CHECKOUT FORM
-    ======================================== -->
-
-        <form
-            action="{{ route('checkout.place') }}"
-            method="POST"
-        >
-
-            @csrf
-
-
-            <div class="checkout-layout">
-
-
-                <!-- ====================================
-                     LEFT COLUMN
-                ===================================== -->
-
-                <div>
-
-
-                    <!-- DELIVERY DETAILS -->
-
-                    <section class="card">
-
-                        <h2 class="card-title">
-                            Delivery details
-                        </h2>
-
-                        <p class="card-description">
-                            Tell us where and how we can reach you.
-                        </p>
-
-
-                        <!-- NAME -->
-
-                        <div class="field">
-
-                            <label for="customer_name">
-
-                                Full name
-
-                                <span class="required">
-                                *
-                            </span>
-
-                            </label>
-
-                            <input
-                                type="text"
-                                id="customer_name"
-                                name="customer_name"
-                                value="{{ old('customer_name') }}"
-                                placeholder="Enter your full name"
-                                autocomplete="name"
-                                required
-                            >
-
-                            @error('customer_name')
-
-                            <div class="field-error">
-                                {{ $message }}
-                            </div>
-
-                            @enderror
-
-                        </div>
-
-
-                        <!-- PHONE -->
-
-                        <div class="field">
-
-                            <label for="customer_phone">
-
-                                Phone number
-
-                                <span class="required">
-                                *
-                            </span>
-
-                            </label>
-
-                            <input
-                                type="tel"
-                                id="customer_phone"
-                                name="customer_phone"
-                                value="{{ old('customer_phone') }}"
-                                placeholder="e.g. 07XX XXX XXX"
-                                autocomplete="tel"
-                                required
-                            >
-
-                            <div class="field-hint">
-
-                                We may use this number to contact you
-                                about your order.
-
-                            </div>
-
-                            @error('customer_phone')
-
-                            <div class="field-error">
-                                {{ $message }}
-                            </div>
-
-                            @enderror
-
-                        </div>
-
-
-                        <!-- DELIVERY ADDRESS -->
-
-                        <div class="field">
-
-                            <label for="delivery_address">
-
-                                Delivery address
-
-                                <span class="required">
-                                *
-                            </span>
-
-                            </label>
-
-                            <textarea
-                                id="delivery_address"
-                                name="delivery_address"
-                                placeholder="Enter your area, street, building, landmark or other useful directions..."
-                                autocomplete="street-address"
-                                required
-                            >{{ old('delivery_address') }}</textarea>
-
-                            @error('delivery_address')
-
-                            <div class="field-error">
-                                {{ $message }}
-                            </div>
-
-                            @enderror
-
-                        </div>
-
-
-                        <!-- ADDITIONAL INFORMATION -->
-
-                        <div class="field">
-
-                            <label for="additional_info">
-
-                                Additional information
-
-                            </label>
-
-                            <textarea
-                                id="additional_info"
-                                name="additional_info"
-                                placeholder="Any special delivery instructions? This is optional."
-                            >{{ old('additional_info') }}</textarea>
-
-                            @error('additional_info')
-
-                            <div class="field-error">
-                                {{ $message }}
-                            </div>
-
-                            @enderror
-
-                        </div>
-
-                    </section>
-
-
-                    <!-- ====================================
-                         ORDER ITEMS
-                    ===================================== -->
-
-                    <section class="card">
-
-                        <h2 class="card-title">
-                            Your items
-                        </h2>
-
-                        <p class="card-description">
-                            Review the products you are ordering.
-                        </p>
-
-
-                        <div class="order-items">
-
-                            @foreach ($cart->items as $item)
-
-                                <div class="order-item">
-
-
-                                    <!-- PRODUCT IMAGE -->
-
-                                    <img
-                                        src="{{ asset('storage/' . $item->product->image) }}"
-                                        alt="{{ $item->product->name }}"
-                                        class="product-image"
-                                    >
-
-
-                                    <!-- PRODUCT DETAILS -->
-
-                                    <div class="item-details">
-
-                                        <p class="item-name">
-
-                                            {{ $item->product->name }}
-
-                                        </p>
-
-                                        <p class="item-meta">
-
-                                            {{ $item->quantity }}
-
-                                            ×
-
-                                            TZS
-                                            {{ number_format(
-                                                $item->unit_price,
-                                                2
-                                            ) }}
-
-                                        </p>
-
-                                    </div>
-
-
-                                    <!-- ITEM TOTAL -->
-
-                                    <div class="item-price">
-
-                                        TZS
-                                        {{ number_format(
-                                            $item->unit_price *
-                                            $item->quantity,
-                                            2
-                                        ) }}
-
-                                    </div>
-
-                                </div>
-
-                            @endforeach
-
-                        </div>
-
-                    </section>
-
-                </div>
-
-
-                <!-- ====================================
-                     RIGHT COLUMN
-                ===================================== -->
-
-                <aside class="card summary-card">
-
-                    <h2 class="card-title">
-                        Order summary
-                    </h2>
-
-
-                    <!-- PRODUCTS -->
-
-                    <div class="summary-row">
-
-                    <span>
-                        Products
-                    </span>
-
-                        <strong>
-
-                            TZS
-                            {{ number_format($total, 2) }}
-
-                        </strong>
-
-                    </div>
-
-
-                    <!-- DELIVERY -->
-
-                    <div class="summary-row">
-
-                    <span>
-                        Delivery
-                    </span>
-
-                        <strong>
-                            TZS 0.00
-                        </strong>
-
-                    </div>
-
-
-                    <!-- TOTAL -->
-
-                    <div class="summary-row total-row">
-
-                    <span>
-                        Total
-                    </span>
-
-                        <strong>
-
-                            TZS
-                            {{ number_format($total, 2) }}
-
-                        </strong>
-
-                    </div>
-
-
-                    <!-- INFORMATION -->
-
-                    <div class="delivery-note">
-
-                    <span class="delivery-note-icon">
-                        ✓
-                    </span>
-
-                        <span>
-
-                        Your order will be reviewed and confirmed
-                        by Ali Africa before delivery.
-
-                    </span>
-
-                    </div>
-
-
-                    <!-- PLACE ORDER -->
-
-                    <button
-                        type="submit"
-                        class="place-order-button"
-                    >
-
-                        Place Order
-
-                    </button>
-
-
-                    <p class="checkout-note">
-
-                        By placing this order, you confirm that the
-                        information provided is correct.
-
-                    </p>
-
-                </aside>
-
-            </div>
-
-        </form>
-
-    </main>
-    ```
-
+<div class="announcement">
+    A considered collection of spirits, wines and exceptional drinks
 </div>
 
-</body>
+<header class="header">
+    <div class="header-inner">
 
+        <a href="{{ route('home') }}" class="brand">
+            <span class="brand-name">Ali Africa</span>
+            <span class="brand-caption">The Bottle House</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('cart.index') }}">Cart</a>
+            <a href="{{ route('home') }}#products">The Collection</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="{{ route('cart.index') }}" class="cart-link">
+                <span class="cart-symbol">↗</span>
+                Back to Cart
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main class="page">
+
+    <a href="{{ route('cart.index') }}" class="back-link">
+        ← Back to Cart
+    </a>
+
+    <div class="section-topline">
+        <p class="section-kicker">Secure checkout</p>
+        <span class="section-number">03 / CHECKOUT</span>
+    </div>
+
+    <div class="page-heading">
+        <h1>Complete your <em>order.</em></h1>
+        <p>
+            Enter your delivery details and review your order
+            before placing it. Your order will be confirmed by our team.
+        </p>
+    </div>
+
+    @if ($errors->any())
+
+        <div class="error-summary">
+            <strong>Please check the information below.</strong>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+
+    @endif
+
+    <form action="{{ route('checkout.place') }}" method="POST">
+
+        @csrf
+
+        <div class="checkout-layout">
+
+            <!-- LEFT COLUMN -->
+            <div class="checkout-col">
+
+                <!-- DELIVERY DETAILS -->
+                <section class="card">
+
+                    <h2 class="card-title">Delivery details</h2>
+
+                    <p class="card-description">
+                        Tell us where and how we can reach you.
+                    </p>
+
+                    <div class="field">
+                        <label for="customer_name">
+                            Full name <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer_name"
+                            name="customer_name"
+                            value="{{ old('customer_name') }}"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                        @error('customer_name')
+                        <div class="field-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="field">
+                        <label for="customer_phone">
+                            Phone number <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customer_phone"
+                            name="customer_phone"
+                            value="{{ old('customer_phone') }}"
+                            placeholder="e.g. 07XX XXX XXX"
+                            autocomplete="tel"
+                            required
+                        >
+
+                        <div class="field-hint">
+                            We may use this number to contact you about your order.
+                        </div>
+
+                        @error('customer_phone')
+                        <div class="field-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="field">
+                        <label for="delivery_address">
+                            Delivery address <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="delivery_address"
+                            name="delivery_address"
+                            placeholder="Enter your area, street, building, landmark or other useful directions..."
+                            autocomplete="street-address"
+                            required
+                        >{{ old('delivery_address') }}</textarea>
+
+                        @error('delivery_address')
+                        <div class="field-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="field">
+                        <label for="additional_info">Additional information</label>
+
+                        <textarea
+                            id="additional_info"
+                            name="additional_info"
+                            placeholder="Any special delivery instructions? This is optional."
+                        >{{ old('additional_info') }}</textarea>
+
+                        @error('additional_info')
+                        <div class="field-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                </section>
+
+                <!-- ORDER ITEMS -->
+                <section class="card">
+
+                    <h2 class="card-title">Your items</h2>
+
+                    <p class="card-description">
+                        Review the bottles you are ordering.
+                    </p>
+
+                    <div class="order-items">
+
+                        @foreach ($cart->items as $item)
+
+                            <div class="order-item">
+
+                                <img
+                                    src="{{ asset('storage/' . $item->product->image) }}"
+                                    alt="{{ $item->product->name }}"
+                                    class="order-image"
+                                >
+
+                                <div class="item-details">
+                                    <p class="item-name">
+                                        {{ $item->product->name }}
+                                    </p>
+
+                                    <p class="item-meta">
+                                        {{ $item->quantity }} ×
+                                        TZS {{ number_format($item->unit_price, 2) }}
+                                    </p>
+                                </div>
+
+                                <div class="item-price">
+                                    TZS {{ number_format($item->unit_price * $item->quantity, 2) }}
+                                </div>
+
+                            </div>
+
+                        @endforeach
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="card summary">
+
+                <h2>Order summary</h2>
+
+                <div class="summary-row">
+                    <span>Products</span>
+                    <strong>TZS {{ number_format($total, 2) }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong>TZS 0.00</strong>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <strong>TZS {{ number_format($total, 2) }}</strong>
+                </div>
+
+                <div class="delivery-note">
+                    <span class="delivery-note-icon">✓</span>
+                    <span>
+                        Your order will be reviewed and confirmed
+                        by Ali Africa before delivery.
+                    </span>
+                </div>
+
+                <button type="submit" class="place-order-button">
+                    Place Order →
+                </button>
+
+                <p class="checkout-note">
+                    By placing this order, you confirm that the
+                    information provided is correct. Please enjoy responsibly. 18+ only.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-bottom">
+            <p>© {{ date('Y') }} Ali Africa. All rights reserved.</p>
+            <p>Please enjoy responsibly. 18+ only.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
 </html>
