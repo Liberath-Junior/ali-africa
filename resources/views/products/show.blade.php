@@ -640,8 +640,11 @@
             <div class="image-stage">
                 @if ($product->image)
                     <img
-                        src="{{ $product->image_url }}"
+                        src="{{ $product->imageUrl(1200) }}"
                         alt="{{ $product->name }}"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
                     >
                 @else
                     <div style="position:relative; z-index:1; color:#827b75; text-align:center;">

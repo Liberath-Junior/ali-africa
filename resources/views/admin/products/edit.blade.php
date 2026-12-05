@@ -684,8 +684,10 @@
                     <div class="current-image">
                         <div class="current-image-thumb">
                             <img
-                                src="{{ $product->image_url }}"
+                                src="{{ $product->imageUrl(600) }}"
                                 alt="{{ $product->name }}"
+                                loading="lazy"
+                                decoding="async"
                             >
                         </div>
                         <div class="current-image-copy">

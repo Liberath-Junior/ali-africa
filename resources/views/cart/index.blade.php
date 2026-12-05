@@ -699,9 +699,10 @@
                         <div class="product-image-wrapper">
                             @if ($item->product)
                                 <img
-                                    src="{{ $item->product->image_url }}"
+                                    src="{{ $item->product->imageUrl(200) }}"
                                     alt="{{ $item->product->name }}"
-                                    class="product-image"
+                                    loading="lazy"
+                                    decoding="async"
                                 >
                             @else
                                 <span style="color: var(--muted); font-size: 22px;">↗</span>

@@ -528,8 +528,10 @@
 
                 <div class="product-thumb">
                     <img
-                        src="{{ $product->image_url }}"
+                        src="{{ $product->imageUrl(300) }}"
                         alt="{{ $product->name }}"
+                        loading="lazy"
+                        decoding="async"
                     >
                 </div>
 

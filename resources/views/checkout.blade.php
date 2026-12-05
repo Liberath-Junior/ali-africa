@@ -709,9 +709,10 @@
                             <div class="order-item">
 
                                 <img
-                                    src="{{ $item->product->image_url }}"
+                                    src="{{ $item->product->imageUrl(200) }}"
                                     alt="{{ $item->product->name }}"
-                                    class="order-image"
+                                    loading="lazy"
+                                    decoding="async"
                                 >
 
                                 <div class="item-details">

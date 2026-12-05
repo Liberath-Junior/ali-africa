@@ -41,17 +41,30 @@ class Product extends Model
     {
         return $this->hasMany(CartItem::class);
     }
-    public function getImageUrlAttribute(): ?string
-    {
+    public function imageUrl(
+        int $width = 1200,
+        ?int $height = null,
+        bool $crop = false
+    ): ?string {
         if (!$this->image) {
             return null;
         }
 
         if (str_starts_with($this->image, 'https://')) {
-            return $this->image;
+            return \App\Support\CloudinaryImageUrl::transform(
+                $this->image,
+                $width,
+                $height,
+                $crop
+            );
         }
 
         // Backward compatibility with old local image paths.
         return asset('storage/' . ltrim($this->image, '/'));
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->imageUrl();
     }
 }

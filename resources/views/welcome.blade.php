@@ -261,7 +261,7 @@
             position: relative;
             background:
                 linear-gradient(90deg, rgba(34, 15, 19, .1), transparent),
-                url('{{ config('ali-africa.editorial.hero') }}') center center / cover no-repeat;
+                url('{{ \App\Support\CloudinaryImageUrl::transform(config('ali-africa.editorial.hero'), 1920, 1000, true) }}')
         }
 
         .hero-visual::after {
@@ -626,7 +626,7 @@
         .editorial-image {
             min-height: 430px;
             background:
-                url('{{ config('ali-africa.editorial.wine') }}')
+                url('{{ \App\Support\CloudinaryImageUrl::transform(config('ali-africa.editorial.wine'), 1200, 900, true) }}')
                 center center / cover no-repeat;
         }
 
@@ -687,7 +687,7 @@
             padding: 38px 7%;
             background:
                 linear-gradient(90deg, rgba(39, 23, 24, .94), rgba(39, 23, 24, .52)),
-                url('{{ config('ali-africa.editorial.bottle') }}') center 48% / cover no-repeat;
+                url('{{ \App\Support\CloudinaryImageUrl::transform(config('ali-africa.editorial.bottle'), 1000, 1200, true) }}')
             color: white;
         }
 
@@ -1143,9 +1143,10 @@
                             >
 
                                 <img
-                                    src="{{ $product->image_url }}"
+                                    src="{{ $product->imageUrl(500) }}"
                                     alt="{{ $product->name }}"
                                     loading="lazy"
+                                    decoding="async"
                                 >
 
                                 @if ($product->is_available)

@@ -596,9 +596,10 @@
 
                             @if ($item->product)
                                 <img
-                                    src="{{ $item->product->image_url }}"
+                                    src="{{ $item->product->imageUrl(200) }}"
                                     alt="{{ $item->product_name }}"
-                                    class="order-image"
+                                    loading="lazy"
+                                    decoding="async"
                                 >
                             @else
                                 <div class="order-image placeholder">↗</div>
