@@ -699,7 +699,7 @@
                         <div class="product-image-wrapper">
                             @if ($item->product)
                                 <img
-                                    src="{{ asset('storage/' . $item->product->image) }}"
+                                    src="{{ $item->product->image_url }}"
                                     alt="{{ $item->product->name }}"
                                     class="product-image"
                                 >

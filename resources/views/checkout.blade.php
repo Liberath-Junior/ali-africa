@@ -709,7 +709,7 @@
                             <div class="order-item">
 
                                 <img
-                                    src="{{ asset('storage/' . $item->product->image) }}"
+                                    src="{{ $item->product->image_url }}"
                                     alt="{{ $item->product->name }}"
                                     class="order-image"
                                 >

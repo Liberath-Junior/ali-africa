@@ -528,7 +528,7 @@
 
                 <div class="product-thumb">
                     <img
-                        src="{{ asset('storage/' . $product->image) }}"
+                        src="{{ $product->image_url }}"
                         alt="{{ $product->name }}"
                     >
                 </div>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -262,7 +261,7 @@
             position: relative;
             background:
                 linear-gradient(90deg, rgba(34, 15, 19, .1), transparent),
-                url('storage/images/editorial/hero-spirits.jpg') center center / cover no-repeat;
+                url('{{ config('ali-africa.editorial.hero') }}') center center / cover no-repeat;
         }
 
         .hero-visual::after {
@@ -627,7 +626,7 @@
         .editorial-image {
             min-height: 430px;
             background:
-                url('storage/images/editorial/wine-feature.jpg')
+                url('{{ config('ali-africa.editorial.wine') }}')
                 center center / cover no-repeat;
         }
 
@@ -688,7 +687,7 @@
             padding: 38px 7%;
             background:
                 linear-gradient(90deg, rgba(39, 23, 24, .94), rgba(39, 23, 24, .52)),
-                url('storage/images/editorial/bottle-detail.jpg') center 48% / cover no-repeat;
+                url('{{ config('ali-africa.editorial.bottle') }}') center 48% / cover no-repeat;
             color: white;
         }
 
@@ -1144,7 +1143,7 @@
                             >
 
                                 <img
-                                    src="{{ asset('storage/' . $product->image) }}"
+                                    src="{{ $product->image_url }}"
                                     alt="{{ $product->name }}"
                                     loading="lazy"
                                 >
